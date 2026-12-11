@@ -13,6 +13,7 @@ import android.view.accessibility.AccessibilityWindowInfo
 import de.robnice.navxs.R
 import de.robnice.navxs.data.SettingsRepository
 import de.robnice.navxs.data.models.AppOverlayConfiguration
+import de.robnice.navxs.data.models.HapticFeedbackSettings
 import de.robnice.navxs.data.models.NavButtonType
 import de.robnice.navxs.domain.AccessibilitySetupReturnPolicy
 import de.robnice.navxs.domain.OverlayConfigurationResolver
@@ -35,8 +36,13 @@ private data class ServiceInputs(
     val settings: de.robnice.navxs.data.models.OverlaySettings,
     val selectedApps: Set<String>,
     val appConfigurations: Map<String, AppOverlayConfiguration>,
-    val burnInProtectionEnabled: Boolean,
+    val globalOverlayOptions: GlobalOverlayOptions,
     val appUiInForeground: Boolean
+)
+
+private data class GlobalOverlayOptions(
+    val burnInProtectionEnabled: Boolean,
+    val hapticFeedback: HapticFeedbackSettings
 )
 
 class NavigationAccessibilityService : AccessibilityService() {
@@ -87,17 +93,22 @@ class NavigationAccessibilityService : AccessibilityService() {
                 settingsRepository.settingsFlow,
                 settingsRepository.selectedAppsFlow,
                 settingsRepository.appConfigurationsFlow,
-                settingsRepository.burnInProtectionEnabledFlow,
+                combine(
+                    settingsRepository.burnInProtectionEnabledFlow,
+                    settingsRepository.hapticFeedbackFlow,
+                    ::GlobalOverlayOptions
+                ),
                 AppForegroundState.isInForeground
-            ) { settings, apps, configurations, burnInEnabled, isInForeground ->
-                ServiceInputs(settings, apps, configurations, burnInEnabled, isInForeground)
+            ) { settings, apps, configurations, globalOptions, isInForeground ->
+                ServiceInputs(settings, apps, configurations, globalOptions, isInForeground)
             }.collect { inputs ->
                 latestSettings = inputs.settings
                 selectedApps = inputs.selectedApps
                 appConfigurations = inputs.appConfigurations
-                burnInProtectionEnabled = inputs.burnInProtectionEnabled
+                burnInProtectionEnabled = inputs.globalOverlayOptions.burnInProtectionEnabled
                 appUiInForeground = inputs.appUiInForeground
-                overlayController.setBurnInProtectionEnabled(inputs.burnInProtectionEnabled)
+                overlayController.setBurnInProtectionEnabled(burnInProtectionEnabled)
+                overlayController.setHapticFeedback(inputs.globalOverlayOptions.hapticFeedback)
                 updateOverlay()
             }
         }

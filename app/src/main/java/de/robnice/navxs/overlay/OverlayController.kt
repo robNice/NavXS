@@ -21,6 +21,7 @@ import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.TextView
 import de.robnice.navxs.R
+import de.robnice.navxs.data.models.HapticFeedbackSettings
 import de.robnice.navxs.data.models.NavButtonType
 import de.robnice.navxs.data.models.OverlayButtonConfig
 import de.robnice.navxs.data.models.OverlaySettings
@@ -43,6 +44,13 @@ class OverlayController(
     private var burnInProtectionEnabled = false
     private var screenInteractive = true
     private var idle = false
+    private val hapticFeedbackPlayer = HapticFeedbackPlayer(context)
+    private var hapticFeedback = HapticFeedbackSettings()
+
+    /** Applies the global haptic feedback for button presses at runtime. */
+    fun setHapticFeedback(settings: HapticFeedbackSettings) {
+        hapticFeedback = settings
+    }
 
     /** Enables or disables the global burn-in protection at runtime. */
     fun setBurnInProtectionEnabled(enabled: Boolean) {
@@ -320,6 +328,9 @@ class OverlayController(
             when (event.actionMasked) {
                 MotionEvent.ACTION_DOWN -> {
                     onUserInteraction()
+                    if (hapticFeedback.enabled) {
+                        hapticFeedbackPlayer.play(hapticFeedback.strengthPercent)
+                    }
                     activePressId = nextPressId++
                     downUptimeMs = event.eventTime
                     Log.d(

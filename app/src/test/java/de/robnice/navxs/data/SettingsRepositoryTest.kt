@@ -5,6 +5,8 @@ import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.test.core.app.ApplicationProvider
 import com.google.common.truth.Truth.assertThat
 import de.robnice.navxs.data.models.AppThemeMode
+import de.robnice.navxs.data.models.HapticFeedbackSettings
+import de.robnice.navxs.domain.HapticFeedbackPolicy
 import de.robnice.navxs.data.models.NavButtonType
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
@@ -72,6 +74,37 @@ class SettingsRepositoryTest {
 
         assertThat(repository.appThemeModeFlow.first()).isEqualTo(AppThemeMode.DARK)
         assertThat(repository.burnInProtectionEnabledFlow.first()).isTrue()
+    }
+
+    @Test
+    fun hapticFeedbackIsSavedAndLoaded() = runTest {
+        val repository = createRepository("haptic_feedback_saved.preferences_pb")
+
+        assertThat(repository.hapticFeedbackFlow.first()).isEqualTo(
+            HapticFeedbackSettings(
+                enabled = false,
+                strengthPercent = HapticFeedbackPolicy.DefaultStrengthPercent
+            )
+        )
+
+        repository.setHapticFeedbackEnabled(true)
+        repository.setHapticFeedbackStrength(80)
+
+        assertThat(repository.hapticFeedbackFlow.first())
+            .isEqualTo(HapticFeedbackSettings(enabled = true, strengthPercent = 80))
+    }
+
+    @Test
+    fun hapticFeedbackStrengthIsSanitizedWhenSaved() = runTest {
+        val repository = createRepository("haptic_feedback_sanitized.preferences_pb")
+
+        repository.setHapticFeedbackStrength(999)
+        assertThat(repository.hapticFeedbackFlow.first().strengthPercent)
+            .isEqualTo(HapticFeedbackPolicy.MaxStrengthPercent)
+
+        repository.setHapticFeedbackStrength(0)
+        assertThat(repository.hapticFeedbackFlow.first().strengthPercent)
+            .isEqualTo(HapticFeedbackPolicy.MinStrengthPercent)
     }
 
     @Test

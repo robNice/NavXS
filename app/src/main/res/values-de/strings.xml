@@ -47,6 +47,14 @@
     <string name="footer_privacy">Datenschutz</string>
     <string name="footer_version">Version: %1$s</string>
     <string name="footer_kofi">NavXS auf Ko-fi unterstützen</string>
+    <string name="support_dialog_title">NavXS unterstützen</string>
+    <string name="support_dialog_body_1">NavXS ist ein Herzensprojekt, das ich in meiner Freizeit entwickle und pflege. Ich finde, nützliche Software braucht nicht immer ein Preisschild.</string>
+    <string name="support_dialog_body_2">Wenn dir NavXS gefällt und du deine Wertschätzung zeigen möchtest, kannst du meine Arbeit freiwillig mit einem Kaffee auf Ko-fi unterstützen.</string>
+    <string name="support_dialog_body_3">Deine Unterstützung wird nie erwartet, aber immer geschätzt.</string>
+    <string name="support_dialog_body_4">Danke, dass du NavXS nutzt!</string>
+    <string name="support_dialog_button">Unterstütze mich auf Ko-fi</string>
+    <string name="support_dialog_browser_hint">Ko-fi wird in deinem Webbrowser geöffnet.</string>
+    <string name="support_dialog_close">Schließen</string>
     <string name="privacy_dialog_title">Datenschutz</string>
     <string name="privacy_dialog_message">NavXS verarbeitet den Paketnamen der aktuellen Vordergrund-App nur lokal auf deinem Gerät, um zu entscheiden, ob das Overlay angezeigt werden soll. Es werden keine App-Auswahlen oder Vordergrund-App-Daten an externe Dienste gesendet.</string>
     <string name="apps_search_hint">Apps suchen</string>
@@ -125,6 +133,11 @@
     <string name="general_burn_in_section">Einbrennschutz</string>
     <string name="general_burn_in_title">Einbrennrisiko reduzieren</string>
     <string name="general_burn_in_description">Nach etwa 45 Sekunden ohne Bedienung wird der Button-Hintergrund ausgeblendet und das Icon schwächer dargestellt. Eine Berührung stellt die konfigurierte Darstellung sofort wieder her. Das senkt das Risiko, kann Einbrennen aber nicht vollständig verhindern.</string>
+    <string name="general_haptic_section">Haptisches Feedback</string>
+    <string name="general_haptic_title">Vibration bei Berührung</string>
+    <string name="general_haptic_description">Die NavXS-Buttons vibrieren kurz, sobald sie berührt werden. Gilt für alle ausgewählten Apps.</string>
+    <string name="general_haptic_strength">Stärke</string>
+    <string name="general_haptic_strength_value">%1$d%%</string>
     <string name="general_appearance_section">Erscheinungsbild</string>
     <string name="general_color_scheme">Farbschema</string>
     <string name="general_color_scheme_description">Gilt nur für die NavXS-Oberfläche, nicht für die konfigurierten Overlay-Farben.</string>
@@ -136,6 +149,7 @@
     <string name="help_body_individual">Dieser Schalter erscheint nur bei einer ausgewählten App. Ist er aus, folgt die App dem Default Layout, und alle Regler darunter werden ausgegraut mit den tatsächlich wirksamen Werten angezeigt. Ist er an, bekommt die App ein vollständig eigenes Design und Layout, und deine Änderungen betreffen ausschließlich diese App. Beim ersten Einschalten wird das aktuelle Default Layout kopiert, sodass sich optisch nichts ändert. Beim Ausschalten bleiben deine individuellen Werte für später erhalten.</string>
     <string name="help_body_copy_from">Kopiert ein vollständiges Design und Layout aus einer anderen Konfiguration in die gerade bearbeitete. Es ist eine einmalige Kopie: Spätere Änderungen an der Quelle werden nicht weitergegeben. Die aktuellen Werte des Ziels werden ersetzt, deshalb wird vor dem Kopieren mit OK bestätigt.</string>
     <string name="help_body_burn_in">Senkt das Risiko, dass sich die Buttons auf OLED-Displays einbrennen. Nach etwa 45 Sekunden ohne Bedienung wird der Button-Hintergrund vollständig ausgeblendet und das Icon schwächer dargestellt, nie heller als die von dir eingestellte Deckkraft. Die erste Berührung stellt sofort die konfigurierte Darstellung wieder her und führt denselben Tap ganz normal aus. Der Timer läuft nur, solange das echte Overlay sichtbar und der Bildschirm an ist; Vorschau und Positionierungseditor sind nie betroffen. Deine gespeicherten Button-Einstellungen bleiben unverändert.</string>
+    <string name="help_body_haptic" formatted="false">Ist die Option aktiv, vibriert jeder NavXS-Button kurz, sobald du ihn berührst – in allen ausgewählten Apps. Der Stärke-Regler reicht von 0 bis 200 %: Bei 0 % vibriert nichts, bis 100 % wird der Impuls kräftiger, und darüber läuft der Vibrationsmotor bereits mit voller Kraft, sodass der Impuls länger und dadurch deutlicher wird. Beim Loslassen des Reglers wird die neue Stärke einmal als Probe abgespielt. Die Vibration nutzt die Systemkategorie für Berührungsfeedback: Ist die Vibration bei Berührung in den Systemeinstellungen ausgeschaltet, kann das Gerät sie unterdrücken. Die Vorschauen in NavXS selbst vibrieren nicht.</string>
     <string name="help_body_color_scheme">Legt das Farbschema der NavXS-Oberfläche selbst fest: System folgt der Geräteeinstellung und reagiert auch auf Wechsel bei laufender App, Hell und Dunkel erzwingen eines von beiden. Die Farben, die du für die echten Overlay-Buttons eingestellt hast, bleiben davon immer unberührt.</string>
     <string name="help_sub_configuration">Konfiguration auswählen</string>
     <string name="help_body_position_background_per_config">Der Hintergrund gehört zur gerade bearbeiteten Konfiguration: Das Default Layout und jede App mit eigenem Design und Layout behalten ihren eigenen Screenshot und ihre eigene Deckkraft.</string>

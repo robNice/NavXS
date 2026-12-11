@@ -249,6 +249,16 @@ fun HelpDialog(onDismiss: () -> Unit) {
 
                     HelpSubsectionTitle(
                         number = "4.2",
+                        text = stringResource(R.string.general_haptic_section),
+                        modifier = Modifier.anchor("haptic")
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    HelpFigureHaptic()
+                    HelpBody(stringResource(R.string.help_body_haptic))
+                    Spacer(Modifier.height(14.dp))
+
+                    HelpSubsectionTitle(
+                        number = "4.3",
                         text = stringResource(R.string.general_color_scheme),
                         modifier = Modifier.anchor("scheme")
                     )
@@ -325,7 +335,8 @@ private fun HelpTableOfContents(onScrollTo: (String) -> Unit) {
         TocPrimary("3", stringResource(R.string.help_section_preview)) { onScrollTo("preview") }
         TocPrimary("4", stringResource(R.string.tab_settings)) { onScrollTo("general") }
         TocSecondary("4.1", stringResource(R.string.general_burn_in_section)) { onScrollTo("burn_in") }
-        TocSecondary("4.2", stringResource(R.string.general_color_scheme)) { onScrollTo("scheme") }
+        TocSecondary("4.2", stringResource(R.string.general_haptic_section)) { onScrollTo("haptic") }
+        TocSecondary("4.3", stringResource(R.string.general_color_scheme)) { onScrollTo("scheme") }
         TocPrimary("5", stringResource(R.string.help_section_support)) { onScrollTo("support") }
     }
 }

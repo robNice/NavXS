@@ -134,6 +134,12 @@ fun HelpFigureBurnIn() = HelpFigureImage(
 )
 
 @Composable
+fun HelpFigureHaptic() = HelpFigureImage(
+    light = R.drawable.help_fig_haptic_light,
+    dark = R.drawable.help_fig_haptic_dark
+)
+
+@Composable
 fun HelpFigureColorScheme() = HelpFigureImage(
     light = R.drawable.help_fig_color_scheme_light,
     dark = R.drawable.help_fig_color_scheme_dark

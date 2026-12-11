@@ -46,6 +46,14 @@
     <string name="footer_privacy">Gizlilik</string>
     <string name="footer_version">Sürüm: %1$s</string>
     <string name="footer_kofi">NavXS\'i Ko-fi\'de destekle</string>
+    <string name="support_dialog_title">NavXS\'i destekle</string>
+    <string name="support_dialog_body_1">NavXS, boş zamanlarımda geliştirdiğim ve sürdürdüğüm bir tutku projesi. Faydalı yazılımın her zaman bir fiyat etiketine ihtiyaç duymadığına inanıyorum.</string>
+    <string name="support_dialog_body_2">NavXS\'i kullanmaktan keyif alıyor ve takdirinizi göstermek istiyorsanız, Ko-fi\'de bir kahve ısmarlayarak çalışmamı isteğe bağlı olarak destekleyebilirsiniz.</string>
+    <string name="support_dialog_body_3">Desteğiniz asla beklenmez, ama her zaman takdir edilir.</string>
+    <string name="support_dialog_body_4">NavXS\'i kullandığınız için teşekkürler!</string>
+    <string name="support_dialog_button">Beni Ko-fi\'de destekle</string>
+    <string name="support_dialog_browser_hint">Ko-fi web tarayıcınızda açılacak.</string>
+    <string name="support_dialog_close">Kapat</string>
     <string name="privacy_dialog_title">Gizlilik</string>
     <string name="privacy_dialog_message">NavXS, katmanın gösterilip gösterilmeyeceğine karar vermek için ön plandaki uygulamanın paket adını yalnızca cihazınızda yerel olarak işler. Harici hizmetlere hiçbir veri gönderilmez.</string>
     <string name="apps_search_hint">Uygulama ara</string>
@@ -124,6 +132,11 @@
     <string name="general_burn_in_section">Ekran yanması koruması</string>
     <string name="general_burn_in_title">Ekran yanması riskini azalt</string>
     <string name="general_burn_in_description">Yaklaşık 45 saniye kullanılmadığında düğme arka planı gizlenir ve simge daha soluk gösterilir. Dokunulduğunda ayarlanan görünüm hemen geri gelir. Bu, riski azaltır ancak ekran yanmasını tamamen önleyemez.</string>
+    <string name="general_haptic_section">Dokunsal geri bildirim</string>
+    <string name="general_haptic_title">Dokunulduğunda titre</string>
+    <string name="general_haptic_description">NavXS düğmeleri dokunulduğunda kısa süre titrer. Seçilen tüm uygulamalar için geçerlidir.</string>
+    <string name="general_haptic_strength">Güç</string>
+    <string name="general_haptic_strength_value">%1$d%%</string>
     <string name="general_appearance_section">Görünüm</string>
     <string name="general_color_scheme">Renk şeması</string>
     <string name="general_color_scheme_description">Yalnızca NavXS arayüzü için geçerlidir, ayarlanan yer paylaşımı renkleri için değil.</string>
@@ -135,6 +148,7 @@
     <string name="help_body_individual">Bu anahtar yalnızca bir uygulama seçiliyken görünür. Kapalıyken uygulama varsayılan düzeni izler ve aşağıdaki tüm denetimler, gerçekten geçerli olan değerlerle soluk gösterilir. Açıkken uygulama tümüyle kendine ait bir tasarım ve düzen alır ve değişiklikleriniz yalnızca o uygulamayı etkiler. İlk açtığınızda mevcut varsayılan düzen kopyalanır, bu yüzden görünüşte hiçbir şey değişmez. Kapattığınızda kendi değerleriniz saklanır.</string>
     <string name="help_body_copy_from">Başka bir yapılandırmadan eksiksiz bir tasarım ve düzeni, düzenlediğiniz yapılandırmaya kopyalar. Bu tek seferlik bir kopyadır: kaynakta sonradan yapılan değişiklikler aktarılmaz. Hedefin mevcut değerleri değiştirileceği için OK ile onay istenir.</string>
     <string name="help_body_burn_in">OLED ekranlarda yanma riskini azaltır. Yaklaşık 45 saniye kullanılmadığında düğme arka planı tamamen gizlenir ve simge daha soluk gösterilir; hiçbir zaman ayarladığınız saydamlıktan daha parlak olmaz. İlk dokunuş, ayarlanan görünümü hemen geri getirir ve aynı dokunuşu normal şekilde uygular. Sayaç yalnızca gerçek yer paylaşımı görünürken ve ekran açıkken çalışır; önizleme ile konumlandırma düzenleyicisi hiçbir zaman etkilenmez. Kayıtlı düğme ayarlarınız değişmeden kalır.</string>
+    <string name="help_body_haptic" formatted="false">Etkinleştirildiğinde her NavXS düğmesi, seçilen tüm uygulamalarda dokunduğunuz anda kısa süre titrer. Güç kaydırıcısı %0 ile %200 arasındadır: %0\'da titreşim olmaz, %100\'e kadar titreşim güçlenir, %100\'ün üzerinde ise motor zaten tam güçte çalıştığından titreşim uzar ve daha belirgin hissedilir. Kaydırıcıyı bıraktığınızda yeni güç bir kez örnek olarak çalınır. Titreşim, dokunma geri bildirimi için sistem kategorisini kullanır: Sistem ayarlarında dokunma titreşimi kapalıysa cihaz titreşimi bastırabilir. NavXS içindeki önizlemeler titremez.</string>
     <string name="help_body_color_scheme">NavXS arayüzünün renk şemasını belirler: Sistem, cihaz ayarını izler ve uygulama çalışırken yapılan değişikliklere de tepki verir; Açık ve Koyu bunlardan birini zorunlu kılar. Gerçek yer paylaşımı düğmeleri için ayarladığınız renkler bundan hiç etkilenmez.</string>
     <string name="help_sub_configuration">Yapılandırmayı seçme</string>
     <string name="help_body_position_background_per_config">Arka plan, düzenlediğiniz yapılandırmaya aittir: varsayılan düzen ve kendi tasarımı olan her uygulama kendi ekran görüntüsünü ve kendi saydamlığını korur.</string>

@@ -46,6 +46,14 @@
     <string name="footer_privacy">Privacidade</string>
     <string name="footer_version">Versão: %1$s</string>
     <string name="footer_kofi">Apoiar o NavXS no Ko-fi</string>
+    <string name="support_dialog_title">Apoiar o NavXS</string>
+    <string name="support_dialog_body_1">O NavXS é um projeto pessoal que desenvolvo e mantenho no meu tempo livre. Acredito que software útil nem sempre precisa de ter um preço.</string>
+    <string name="support_dialog_body_2">Se gosta de usar o NavXS e quer mostrar o seu apreço, pode apoiar o meu trabalho, de forma opcional, com um café no Ko-fi.</string>
+    <string name="support_dialog_body_3">O seu apoio nunca é esperado, mas é sempre apreciado.</string>
+    <string name="support_dialog_body_4">Obrigado por usar o NavXS!</string>
+    <string name="support_dialog_button">Apoie-me no Ko-fi</string>
+    <string name="support_dialog_browser_hint">O Ko-fi será aberto no seu navegador.</string>
+    <string name="support_dialog_close">Fechar</string>
     <string name="privacy_dialog_title">Privacidade</string>
     <string name="privacy_dialog_message">O NavXS processa o nome do pacote do app em primeiro plano localmente no seu dispositivo para decidir se deve mostrar o overlay. Nenhum dado é enviado a serviços externos.</string>
     <string name="apps_search_hint">Pesquisar apps</string>
@@ -124,6 +132,11 @@
     <string name="general_burn_in_section">Proteção contra queima de ecrã</string>
     <string name="general_burn_in_title">Reduzir o risco de queima de ecrã</string>
     <string name="general_burn_in_description">Após cerca de 45 segundos sem utilização, o fundo do botão é ocultado e o ícone fica mais ténue. Um toque restaura imediatamente o aspeto configurado. Isto reduz o risco, mas não impede a queima por completo.</string>
+    <string name="general_haptic_section">Feedback háptico</string>
+    <string name="general_haptic_title">Vibrar ao tocar</string>
+    <string name="general_haptic_description">Os botões do NavXS vibram brevemente ao serem tocados. Aplica-se a todas as apps selecionadas.</string>
+    <string name="general_haptic_strength">Intensidade</string>
+    <string name="general_haptic_strength_value">%1$d%%</string>
     <string name="general_appearance_section">Aspeto</string>
     <string name="general_color_scheme">Esquema de cores</string>
     <string name="general_color_scheme_description">Aplica-se apenas à interface do NavXS, não às cores configuradas da sobreposição.</string>
@@ -135,6 +148,7 @@
     <string name="help_body_individual">Este interruptor só aparece quando está selecionada uma aplicação. Desligado, a aplicação segue o esquema predefinido e todos os controlos abaixo aparecem esbatidos com os valores realmente em vigor. Ligado, a aplicação recebe um design e um esquema totalmente próprios e as suas alterações só afetam essa aplicação. Na primeira vez que o liga, o esquema predefinido atual é copiado, pelo que nada muda visualmente. Ao desligá-lo, os seus valores individuais são preservados.</string>
     <string name="help_body_copy_from">Copia um design e um esquema completos de outra configuração para aquela que está a editar. É uma cópia única: alterações posteriores na origem não são transmitidas. Os valores atuais do destino são substituídos, por isso é pedida confirmação com OK.</string>
     <string name="help_body_burn_in">Reduz o risco de queima de ecrã em painéis OLED. Após cerca de 45 segundos sem utilização, o fundo do botão é totalmente ocultado e o ícone fica mais ténue, nunca mais claro do que a opacidade configurada. O primeiro toque restaura de imediato o aspeto configurado e executa normalmente esse mesmo toque. O temporizador só corre enquanto a sobreposição real estiver visível e o ecrã ligado; a pré-visualização e o editor de posicionamento nunca são afetados. As suas definições guardadas ficam intactas.</string>
+    <string name="help_body_haptic" formatted="false">Quando ativado, cada botão do NavXS vibra brevemente assim que lhe toca, em todas as apps selecionadas. O controlo de intensidade vai de 0 a 200 %: a 0 % nada vibra, até 100 % o impulso fica mais forte e, acima de 100 %, o motor já funciona na potência máxima, pelo que o impulso fica mais longo e mais percetível. Ao soltar o controlo, a nova intensidade é reproduzida uma vez como exemplo. A vibração usa a categoria do sistema para feedback tátil: se a vibração ao tocar estiver desativada nas definições do sistema, o dispositivo pode suprimi-la. As pré-visualizações dentro do NavXS não vibram.</string>
     <string name="help_body_color_scheme">Define o esquema de cores da interface do NavXS: Sistema segue a definição do dispositivo e reage a mudanças com a aplicação a correr, Claro e Escuro forçam um deles. As cores que definiu para os botões reais da sobreposição nunca são afetadas.</string>
     <string name="help_sub_configuration">Escolher a configuração</string>
     <string name="help_body_position_background_per_config">O fundo pertence à configuração que está a editar: o esquema predefinido e cada aplicação com design próprio mantêm a sua própria captura de ecrã e a sua própria opacidade.</string>

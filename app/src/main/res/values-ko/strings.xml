@@ -46,6 +46,14 @@
     <string name="footer_privacy">개인정보</string>
     <string name="footer_version">버전: %1$s</string>
     <string name="footer_kofi">Ko-fi에서 NavXS 후원하기</string>
+    <string name="support_dialog_title">NavXS 후원하기</string>
+    <string name="support_dialog_body_1">NavXS는 제가 여가 시간에 개발하고 유지하는 열정 프로젝트입니다. 유용한 소프트웨어에 항상 가격표가 필요한 것은 아니라고 생각합니다.</string>
+    <string name="support_dialog_body_2">NavXS가 마음에 들고 감사의 마음을 전하고 싶다면, Ko-fi에서 커피 한 잔으로 제 작업을 선택적으로 후원할 수 있습니다.</string>
+    <string name="support_dialog_body_3">후원은 결코 의무가 아니지만, 언제나 감사히 받겠습니다.</string>
+    <string name="support_dialog_body_4">NavXS를 사용해 주셔서 감사합니다!</string>
+    <string name="support_dialog_button">Ko-fi에서 후원하기</string>
+    <string name="support_dialog_browser_hint">Ko-fi는 웹 브라우저에서 열립니다.</string>
+    <string name="support_dialog_close">닫기</string>
     <string name="privacy_dialog_title">개인정보</string>
     <string name="privacy_dialog_message">NavXS는 오버레이 표시 여부를 결정하기 위해 포그라운드 앱의 패키지 이름을 기기에서만 로컬로 처리합니다. 외부 서비스로 데이터가 전송되지 않습니다.</string>
     <string name="apps_search_hint">앱 검색</string>
@@ -124,6 +132,11 @@
     <string name="general_burn_in_section">번인 방지</string>
     <string name="general_burn_in_title">번인 위험 줄이기</string>
     <string name="general_burn_in_description">약 45초 동안 조작이 없으면 버튼 배경이 숨겨지고 아이콘이 흐리게 표시됩니다. 화면을 터치하면 설정한 모양이 즉시 복원됩니다. 위험을 줄여 주지만 번인을 완전히 막지는 못합니다.</string>
+    <string name="general_haptic_section">햅틱 피드백</string>
+    <string name="general_haptic_title">터치 시 진동</string>
+    <string name="general_haptic_description">NavXS 버튼을 터치하면 짧게 진동합니다. 선택한 모든 앱에 적용됩니다.</string>
+    <string name="general_haptic_strength">강도</string>
+    <string name="general_haptic_strength_value">%1$d%%</string>
     <string name="general_appearance_section">모양</string>
     <string name="general_color_scheme">색 구성표</string>
     <string name="general_color_scheme_description">NavXS 인터페이스에만 적용되며 설정한 오버레이 색상에는 적용되지 않습니다.</string>
@@ -135,6 +148,7 @@
     <string name="help_body_individual">이 스위치는 앱을 선택했을 때만 나타납니다. 꺼져 있으면 앱은 기본 레이아웃을 따르고 아래의 모든 설정은 실제로 적용 중인 값과 함께 흐리게 표시됩니다. 켜면 앱이 완전히 고유한 디자인과 레이아웃을 갖게 되며 변경은 그 앱에만 적용됩니다. 처음 켤 때는 현재 기본 레이아웃이 복사되므로 겉보기에는 아무것도 바뀌지 않습니다. 다시 끄더라도 개별 값은 보존됩니다.</string>
     <string name="help_body_copy_from">다른 구성에서 전체 디자인과 레이아웃을 지금 편집 중인 구성으로 복사합니다. 한 번만 복사되며, 이후 원본이 바뀌어도 반영되지 않습니다. 대상의 현재 값이 대체되므로 확인을 눌러야 실행됩니다.</string>
     <string name="help_body_burn_in">OLED 화면의 번인 위험을 줄입니다. 약 45초 동안 조작이 없으면 버튼 배경이 완전히 숨겨지고 아이콘은 설정한 불투명도를 넘지 않는 범위에서 더 흐리게 표시됩니다. 처음 터치하면 설정한 모양이 즉시 복원되고 그 탭도 정상적으로 실행됩니다. 타이머는 실제 오버레이가 보이고 화면이 켜져 있는 동안에만 동작하며, 미리보기와 위치 편집 화면에는 적용되지 않습니다. 저장된 버튼 설정은 그대로 유지됩니다.</string>
+    <string name="help_body_haptic" formatted="false">켜면 선택한 모든 앱에서 NavXS 버튼을 터치하는 즉시 짧게 진동합니다. 강도 슬라이더는 0~200 %입니다. 0 %에서는 진동하지 않고, 100 %까지는 진동이 강해지며, 100 %를 넘으면 모터가 이미 최대 출력이므로 진동 시간이 길어져 더 뚜렷하게 느껴집니다. 슬라이더에서 손을 떼면 새 강도로 한 번 미리 진동합니다. 진동은 터치 피드백용 시스템 카테고리를 사용하므로, 시스템 설정에서 터치 진동이 꺼져 있으면 기기가 진동을 차단할 수 있습니다. NavXS 안의 미리보기는 진동하지 않습니다.</string>
     <string name="help_body_color_scheme">NavXS 화면 자체의 색 구성표를 정합니다. 시스템은 기기 설정을 따르며 앱 실행 중의 변경에도 반응하고, 밝게와 어둡게는 둘 중 하나를 고정합니다. 실제 오버레이 버튼에 설정한 색상은 영향을 받지 않습니다.</string>
     <string name="help_sub_configuration">구성 선택</string>
     <string name="help_body_position_background_per_config">배경은 편집 중인 구성에 속합니다. 기본 레이아웃과 고유한 디자인을 가진 각 앱은 저마다의 스크린샷과 불투명도를 유지합니다.</string>

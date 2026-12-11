@@ -46,6 +46,14 @@
     <string name="footer_privacy">Prywatność</string>
     <string name="footer_version">Wersja: %1$s</string>
     <string name="footer_kofi">Wesprzyj NavXS na Ko-fi</string>
+    <string name="support_dialog_title">Wesprzyj NavXS</string>
+    <string name="support_dialog_body_1">NavXS to projekt z pasji, który rozwijam i utrzymuję w wolnym czasie. Uważam, że przydatne oprogramowanie nie zawsze musi mieć cenę.</string>
+    <string name="support_dialog_body_2">Jeśli lubisz korzystać z NavXS i chcesz okazać uznanie, możesz dobrowolnie wesprzeć moją pracę, stawiając mi kawę na Ko-fi.</string>
+    <string name="support_dialog_body_3">Twoje wsparcie nigdy nie jest oczekiwane, ale zawsze docenione.</string>
+    <string name="support_dialog_body_4">Dziękuję, że korzystasz z NavXS!</string>
+    <string name="support_dialog_button">Wesprzyj mnie na Ko-fi</string>
+    <string name="support_dialog_browser_hint">Ko-fi otworzy się w przeglądarce.</string>
+    <string name="support_dialog_close">Zamknij</string>
     <string name="privacy_dialog_title">Prywatność</string>
     <string name="privacy_dialog_message">NavXS przetwarza nazwę pakietu aktywnej aplikacji lokalnie na Twoim urządzeniu, aby zdecydować, czy wyświetlić nakładkę. Żadne dane nie są przesyłane do zewnętrznych usług.</string>
     <string name="apps_search_hint">Szukaj aplikacji</string>
@@ -124,6 +132,11 @@
     <string name="general_burn_in_section">Ochrona przed wypaleniem</string>
     <string name="general_burn_in_title">Zmniejsz ryzyko wypalenia</string>
     <string name="general_burn_in_description">Po około 45 sekundach bez obsługi tło przycisku zostaje ukryte, a ikona jest wyświetlana słabiej. Dotknięcie natychmiast przywraca skonfigurowany wygląd. Zmniejsza to ryzyko, ale nie zapobiega wypaleniu całkowicie.</string>
+    <string name="general_haptic_section">Wibracje dotykowe</string>
+    <string name="general_haptic_title">Wibruj przy dotknięciu</string>
+    <string name="general_haptic_description">Przyciski NavXS krótko wibrują po dotknięciu. Dotyczy wszystkich wybranych aplikacji.</string>
+    <string name="general_haptic_strength">Siła</string>
+    <string name="general_haptic_strength_value">%1$d%%</string>
     <string name="general_appearance_section">Wygląd aplikacji</string>
     <string name="general_color_scheme">Schemat kolorów</string>
     <string name="general_color_scheme_description">Dotyczy tylko interfejsu NavXS, a nie skonfigurowanych kolorów nakładki.</string>
@@ -135,6 +148,7 @@
     <string name="help_body_individual">Ten przełącznik pojawia się tylko przy wybranej aplikacji. Gdy jest wyłączony, aplikacja korzysta z układu domyślnego, a wszystkie ustawienia poniżej są wyszarzone i pokazują faktycznie obowiązujące wartości. Gdy jest włączony, aplikacja otrzymuje w pełni własny wygląd i układ, a zmiany dotyczą tylko jej. Przy pierwszym włączeniu kopiowany jest bieżący układ domyślny, więc nic nie zmienia się wizualnie. Po wyłączeniu Twoje indywidualne wartości pozostają zachowane.</string>
     <string name="help_body_copy_from">Kopiuje pełny wygląd i układ z innej konfiguracji do tej, którą edytujesz. To jednorazowa kopia: późniejsze zmiany w źródle nie są przenoszone. Bieżące wartości celu zostają zastąpione, dlatego trzeba potwierdzić przyciskiem OK.</string>
     <string name="help_body_burn_in">Zmniejsza ryzyko wypalenia ekranów OLED. Po około 45 sekundach bez obsługi tło przycisku zostaje całkowicie ukryte, a ikona jest wyświetlana słabiej, nigdy jaśniej niż ustawiona krycie. Pierwsze dotknięcie natychmiast przywraca skonfigurowany wygląd i normalnie wykonuje to samo dotknięcie. Licznik działa tylko wtedy, gdy prawdziwa nakładka jest widoczna, a ekran włączony; podgląd i edytor pozycji nigdy nie są objęte. Zapisane ustawienia przycisków pozostają nienaruszone.</string>
+    <string name="help_body_haptic" formatted="false">Po włączeniu każdy przycisk NavXS krótko wibruje w chwili dotknięcia, we wszystkich wybranych aplikacjach. Suwak siły ma zakres od 0 do 200 %: przy 0 % nic nie wibruje, do 100 % impuls staje się mocniejszy, a powyżej 100 % silnik pracuje już z pełną mocą, więc impuls się wydłuża i jest wyraźniej odczuwalny. Po puszczeniu suwaka nowa siła zostaje raz odtworzona jako próbka. Wibracja korzysta z systemowej kategorii reakcji na dotyk: jeśli wibracje przy dotknięciu są wyłączone w ustawieniach systemu, urządzenie może je wyciszyć. Podglądy w samej aplikacji NavXS nie wibrują.</string>
     <string name="help_body_color_scheme">Ustawia schemat kolorów samego interfejsu NavXS: Systemowy podąża za ustawieniem urządzenia i reaguje na zmiany podczas działania aplikacji, Jasny i Ciemny wymuszają jeden z nich. Kolory ustawione dla prawdziwych przycisków nakładki pozostają nietknięte.</string>
     <string name="help_sub_configuration">Wybór konfiguracji</string>
     <string name="help_body_position_background_per_config">Tło należy do edytowanej konfiguracji: układ domyślny i każda aplikacja z własnym wyglądem zachowują własny zrzut ekranu i własne krycie.</string>

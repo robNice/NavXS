@@ -46,6 +46,14 @@
     <string name="footer_privacy">Privacy</string>
     <string name="footer_version">Versie: %1$s</string>
     <string name="footer_kofi">NavXS steunen op Ko-fi</string>
+    <string name="support_dialog_title">Steun NavXS</string>
+    <string name="support_dialog_body_1">NavXS is een passieproject dat ik in mijn vrije tijd ontwikkel en onderhoud. Ik vind dat nuttige software niet altijd een prijskaartje hoeft te hebben.</string>
+    <string name="support_dialog_body_2">Als je NavXS graag gebruikt en je waardering wilt laten zien, kun je mijn werk vrijblijvend steunen met een koffie op Ko-fi.</string>
+    <string name="support_dialog_body_3">Je steun wordt nooit verwacht, maar altijd gewaardeerd.</string>
+    <string name="support_dialog_body_4">Bedankt dat je NavXS gebruikt!</string>
+    <string name="support_dialog_button">Steun mij op Ko-fi</string>
+    <string name="support_dialog_browser_hint">Ko-fi wordt geopend in je webbrowser.</string>
+    <string name="support_dialog_close">Sluiten</string>
     <string name="privacy_dialog_title">Privacy</string>
     <string name="privacy_dialog_message">NavXS verwerkt de pakketnaam van de actieve voorgrondapp lokaal op je apparaat om te bepalen of de overlay getoond moet worden. Er worden geen gegevens naar externe diensten verzonden.</string>
     <string name="apps_search_hint">Apps zoeken</string>
@@ -124,6 +132,11 @@
     <string name="general_burn_in_section">Inbrandbeveiliging</string>
     <string name="general_burn_in_title">Inbrandrisico verkleinen</string>
     <string name="general_burn_in_description">Na ongeveer 45 seconden zonder bediening wordt de knopachtergrond verborgen en wordt het pictogram zwakker weergegeven. Een aanraking herstelt direct de ingestelde weergave. Dit verkleint het risico, maar voorkomt inbranden niet volledig.</string>
+    <string name="general_haptic_section">Haptische feedback</string>
+    <string name="general_haptic_title">Trillen bij aanraking</string>
+    <string name="general_haptic_description">De NavXS-knoppen trillen kort wanneer ze worden aangeraakt. Geldt voor alle geselecteerde apps.</string>
+    <string name="general_haptic_strength">Sterkte</string>
+    <string name="general_haptic_strength_value">%1$d%%</string>
     <string name="general_appearance_section">Weergave</string>
     <string name="general_color_scheme">Kleurenschema</string>
     <string name="general_color_scheme_description">Geldt alleen voor de NavXS-interface, niet voor de ingestelde overlaykleuren.</string>
@@ -135,6 +148,7 @@
     <string name="help_body_individual">Deze schakelaar verschijnt alleen als er een app is gekozen. Staat hij uit, dan volgt de app de standaardindeling en worden alle onderliggende instellingen grijs weergegeven met de waarden die echt gelden. Staat hij aan, dan krijgt de app een volledig eigen ontwerp en indeling en gelden je wijzigingen alleen voor die app. Bij de eerste keer inschakelen wordt de huidige standaardindeling gekopieerd, zodat er visueel niets verandert. Bij uitschakelen blijven je eigen waarden bewaard.</string>
     <string name="help_body_copy_from">Kopieert een volledig ontwerp en indeling uit een andere configuratie naar de configuratie die je bewerkt. Het is een eenmalige kopie: latere wijzigingen aan de bron worden niet doorgegeven. De huidige waarden van het doel worden vervangen, daarom wordt met OK bevestigd.</string>
     <string name="help_body_burn_in">Verkleint het risico op inbranden bij OLED-schermen. Na ongeveer 45 seconden zonder bediening wordt de knopachtergrond volledig verborgen en wordt het pictogram zwakker getoond, nooit helderder dan de ingestelde dekking. De eerste aanraking herstelt direct de ingestelde weergave en voert diezelfde tik gewoon uit. De timer loopt alleen zolang de echte overlay zichtbaar is en het scherm aan staat; het voorbeeld en de positie-editor blijven altijd buiten schot. Je opgeslagen knopinstellingen blijven ongewijzigd.</string>
+    <string name="help_body_haptic" formatted="false">Als deze optie aan staat, trilt elke NavXS-knop kort zodra je hem aanraakt, in alle geselecteerde apps. De sterkteregelaar loopt van 0 tot 200 %: bij 0 % trilt er niets, tot 100 % wordt de tik sterker en boven 100 % draait de trilmotor al op volle kracht, waardoor de puls langer en duidelijker wordt. Wanneer je de regelaar loslaat, wordt de nieuwe sterkte één keer als voorbeeld afgespeeld. De trilling gebruikt de systeemcategorie voor aanraakfeedback: staat trillen bij aanraking uit in de systeeminstellingen, dan kan het apparaat de trilling onderdrukken. De voorbeelden in NavXS zelf trillen niet.</string>
     <string name="help_body_color_scheme">Bepaalt het kleurenschema van de NavXS-interface zelf: Systeem volgt de apparaatinstelling en reageert ook op wijzigingen tijdens gebruik, Licht en Donker forceren er een. De kleuren die je voor de echte overlayknoppen hebt ingesteld, blijven altijd ongemoeid.</string>
     <string name="help_sub_configuration">De configuratie kiezen</string>
     <string name="help_body_position_background_per_config">De achtergrond hoort bij de configuratie die je bewerkt: de standaardindeling en elke app met een eigen ontwerp behouden hun eigen schermafbeelding en hun eigen dekking.</string>

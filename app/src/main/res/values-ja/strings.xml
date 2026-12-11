@@ -46,6 +46,14 @@
     <string name="footer_privacy">プライバシー</string>
     <string name="footer_version">バージョン: %1$s</string>
     <string name="footer_kofi">Ko-fiでNavXSを支援</string>
+    <string name="support_dialog_title">NavXS を支援</string>
+    <string name="support_dialog_body_1">NavXS は、私が空き時間に開発・保守している趣味のプロジェクトです。役に立つソフトウェアに、必ずしも値段は必要ないと考えています。</string>
+    <string name="support_dialog_body_2">NavXS を気に入っていただけて感謝の気持ちを伝えたい場合は、Ko-fi でコーヒーを1杯ごちそうする形で、任意で私の活動を支援できます。</string>
+    <string name="support_dialog_body_3">支援は決して義務ではありませんが、いつでも心から感謝しています。</string>
+    <string name="support_dialog_body_4">NavXS をご利用いただきありがとうございます！</string>
+    <string name="support_dialog_button">Ko-fi で支援する</string>
+    <string name="support_dialog_browser_hint">Ko-fi はウェブブラウザで開きます。</string>
+    <string name="support_dialog_close">閉じる</string>
     <string name="privacy_dialog_title">プライバシー</string>
     <string name="privacy_dialog_message">NavXSはオーバーレイを表示するかどうかの判断のみに、フォアグラウンドアプリのパッケージ名をデバイス内でローカルに処理します。外部サービスへのデータ送信は一切行いません。</string>
     <string name="apps_search_hint">アプリを検索</string>
@@ -124,6 +132,11 @@
     <string name="general_burn_in_section">焼き付き防止</string>
     <string name="general_burn_in_title">焼き付きのリスクを減らす</string>
     <string name="general_burn_in_description">約45秒間操作がないとボタンの背景が非表示になり、アイコンが薄く表示されます。タッチするとすぐに設定した表示に戻ります。リスクは下がりますが、焼き付きを完全に防ぐことはできません。</string>
+    <string name="general_haptic_section">触覚フィードバック</string>
+    <string name="general_haptic_title">タッチ時に振動</string>
+    <string name="general_haptic_description">NavXS のボタンに触れると短く振動します。選択したすべてのアプリに適用されます。</string>
+    <string name="general_haptic_strength">強さ</string>
+    <string name="general_haptic_strength_value">%1$d%%</string>
     <string name="general_appearance_section">外観</string>
     <string name="general_color_scheme">カラーテーマ</string>
     <string name="general_color_scheme_description">NavXS の画面にのみ適用され、設定したオーバーレイの色には影響しません。</string>
@@ -135,6 +148,7 @@
     <string name="help_body_individual">このスイッチはアプリを選んでいるときだけ表示されます。オフのときはアプリがデフォルトレイアウトに従い、下の項目はすべて実際に有効な値のままグレー表示になります。オンにするとアプリが完全に独自のデザインとレイアウトを持ち、変更はそのアプリだけに反映されます。初めてオンにしたときは現在のデフォルトレイアウトがコピーされるため、見た目は変わりません。オフにしても個別の値は保存されたままです。</string>
     <string name="help_body_copy_from">別の設定から完全なデザインとレイアウトを、編集中の設定にコピーします。これは一度きりのコピーで、後からコピー元を変更しても反映されません。コピー先の現在の値は置き換えられるため、OK で確認してから実行されます。</string>
     <string name="help_body_burn_in">OLED ディスプレイの焼き付きリスクを下げます。約45秒間操作がないとボタンの背景が完全に非表示になり、アイコンは設定した不透明度を超えない範囲で薄く表示されます。最初のタッチで設定どおりの表示がすぐに戻り、そのタップも通常どおり実行されます。タイマーは実際のオーバーレイが表示され画面が点いている間だけ動作し、プレビューと位置調整画面には影響しません。保存したボタン設定が書き換わることはありません。</string>
+    <string name="help_body_haptic" formatted="false">オンにすると、選択したすべてのアプリで NavXS のボタンに触れた瞬間に短く振動します。強さのスライダーは 0〜200 % です。0 % では振動せず、100 % までは振動が強くなり、100 % を超えるとモーターはすでに最大出力のため、振動時間が長くなってよりはっきり感じられます。スライダーを離すと、新しい強さで一度だけ試し振動します。振動にはタッチフィードバック用のシステムカテゴリを使用するため、システム設定でタッチ時の振動がオフになっていると、端末が振動を抑制する場合があります。NavXS 内のプレビューは振動しません。</string>
     <string name="help_body_color_scheme">NavXS の画面自体のカラーテーマを設定します。システムは端末の設定に従い、アプリの起動中の変更にも追従します。ライトとダークはどちらかを固定します。実際のオーバーレイボタン用に設定した色は影響を受けません。</string>
     <string name="help_sub_configuration">設定対象の選択</string>
     <string name="help_body_position_background_per_config">背景は編集中の設定ごとに保存されます。デフォルトレイアウトと、独自のデザインを持つ各アプリは、それぞれ専用のスクリーンショットと不透明度を保持します。</string>

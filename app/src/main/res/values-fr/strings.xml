@@ -23,6 +23,14 @@
     <string name="footer_privacy">Confidentialité</string>
     <string name="footer_version">Version : %1$s</string>
     <string name="footer_kofi">Soutenir NavXS sur Ko-fi</string>
+    <string name="support_dialog_title">Soutenir NavXS</string>
+    <string name="support_dialog_body_1">NavXS est un projet passion que je développe et maintiens pendant mon temps libre. Je pense qu\'un logiciel utile n\'a pas toujours besoin d\'avoir un prix.</string>
+    <string name="support_dialog_body_2">Si vous aimez utiliser NavXS et souhaitez montrer votre reconnaissance, vous pouvez soutenir mon travail de manière facultative en m\'offrant un café sur Ko-fi.</string>
+    <string name="support_dialog_body_3">Votre soutien n\'est jamais attendu, mais toujours apprécié.</string>
+    <string name="support_dialog_body_4">Merci d\'utiliser NavXS !</string>
+    <string name="support_dialog_button">Me soutenir sur Ko-fi</string>
+    <string name="support_dialog_browser_hint">Ko-fi s\'ouvrira dans votre navigateur.</string>
+    <string name="support_dialog_close">Fermer</string>
     <string name="privacy_dialog_title">Confidentialité</string>
     <string name="privacy_dialog_message">NavXS traite le nom du package de l\'application en premier plan localement sur votre appareil pour décider si l\'overlay doit être affiché. Aucune donnée n\'est transmise à des services externes.</string>
     <string name="apps_search_hint">Rechercher des apps</string>
@@ -124,6 +132,11 @@
     <string name="general_burn_in_section">Protection contre le marquage</string>
     <string name="general_burn_in_title">Réduire le risque de marquage</string>
     <string name="general_burn_in_description">Après environ 45 secondes sans utilisation, l\'arrière-plan du bouton est masqué et l\'icône devient plus discrète. Un appui rétablit immédiatement l\'apparence configurée. Cela réduit le risque sans empêcher totalement le marquage.</string>
+    <string name="general_haptic_section">Retour haptique</string>
+    <string name="general_haptic_title">Vibrer au toucher</string>
+    <string name="general_haptic_description">Les boutons NavXS vibrent brièvement lorsqu\'ils sont touchés. S\'applique à toutes les apps sélectionnées.</string>
+    <string name="general_haptic_strength">Intensité</string>
+    <string name="general_haptic_strength_value">%1$d%%</string>
     <string name="general_appearance_section">Apparence</string>
     <string name="general_color_scheme">Thème de couleurs</string>
     <string name="general_color_scheme_description">S\'applique uniquement à l\'interface de NavXS, pas aux couleurs configurées de la surcouche.</string>
@@ -135,6 +148,7 @@
     <string name="help_body_individual">Cet interrupteur n\'apparaît que lorsqu\'une application est sélectionnée. Désactivé, l\'application suit la disposition par défaut et tous les réglages en dessous sont grisés avec les valeurs réellement appliquées. Activé, l\'application reçoit un design et une disposition entièrement propres et vos modifications ne concernent qu\'elle. Au premier activation, la disposition par défaut actuelle est copiée, donc rien ne change visuellement. En le désactivant, vos valeurs individuelles sont conservées.</string>
     <string name="help_body_copy_from">Copie un design et une disposition complets depuis une autre configuration vers celle que vous modifiez. C\'est une copie unique : les modifications ultérieures de la source ne sont pas transmises. Les valeurs actuelles de la cible sont remplacées, une confirmation par OK est donc demandée.</string>
     <string name="help_body_burn_in">Réduit le risque de marquage sur les écrans OLED. Après environ 45 secondes sans utilisation, l\'arrière-plan du bouton est entièrement masqué et l\'icône devient plus discrète, jamais plus lumineuse que l\'opacité configurée. Le premier appui rétablit immédiatement l\'apparence configurée et exécute normalement le même appui. Le minuteur ne tourne que tant que la surcouche réelle est visible et l\'écran allumé ; l\'aperçu et l\'éditeur de position ne sont jamais concernés. Vos réglages enregistrés restent intacts.</string>
+    <string name="help_body_haptic" formatted="false">Lorsque l\'option est activée, chaque bouton NavXS vibre brièvement dès que vous le touchez, dans toutes les apps sélectionnées. Le curseur d\'intensité va de 0 à 200 % : à 0 %, rien ne vibre ; jusqu\'à 100 %, l\'impulsion devient plus forte ; au-delà de 100 %, le moteur tourne déjà à pleine puissance, l\'impulsion s\'allonge donc et se ressent davantage. Lorsque vous relâchez le curseur, la nouvelle intensité est jouée une fois en exemple. La vibration utilise la catégorie système du retour tactile : si la vibration au toucher est désactivée dans les paramètres du système, l\'appareil peut la supprimer. Les aperçus dans NavXS ne vibrent pas.</string>
     <string name="help_body_color_scheme">Définit le thème de couleurs de l\'interface NavXS elle-même : Système suit le réglage de l\'appareil et réagit aux changements en cours d\'utilisation, Clair et Sombre en imposent un. Les couleurs que vous avez définies pour les vrais boutons de la surcouche ne sont jamais affectées.</string>
     <string name="help_sub_configuration">Choisir la configuration</string>
     <string name="help_body_position_background_per_config">L\'arrière-plan appartient à la configuration que vous modifiez : la disposition par défaut et chaque application ayant son propre design conservent leur propre capture d\'écran et leur propre opacité.</string>

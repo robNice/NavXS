@@ -15,12 +15,14 @@ import de.robnice.navxs.data.NavDefaults
 import de.robnice.navxs.data.SettingsRepository
 import de.robnice.navxs.data.models.AppOverlayConfiguration
 import de.robnice.navxs.data.models.AppThemeMode
+import de.robnice.navxs.data.models.HapticFeedbackSettings
 import de.robnice.navxs.data.models.InstalledAppInfo
 import de.robnice.navxs.data.models.NavButtonType
 import de.robnice.navxs.data.models.OverlaySettings
 import de.robnice.navxs.domain.AccessibilitySetupReturnPolicy
 import de.robnice.navxs.domain.ButtonSettingsUseCase
 import de.robnice.navxs.domain.OverlayConfigurationResolver
+import de.robnice.navxs.overlay.HapticFeedbackPlayer
 import de.robnice.navxs.overlay.OverlayViewport
 import de.robnice.navxs.ui.settings.PositionBackgroundImageLoader
 import kotlinx.coroutines.CancellationException
@@ -58,6 +60,7 @@ data class MainUiState(
     val positionBackgroundAlpha: Int = SettingsRepository.DefaultPositionBackgroundAlpha,
     val appThemeMode: AppThemeMode = AppThemeMode.SYSTEM,
     val burnInProtectionEnabled: Boolean = false,
+    val hapticFeedback: HapticFeedbackSettings = HapticFeedbackSettings(),
     val message: String? = null
 )
 
@@ -98,7 +101,8 @@ private data class DesignConfigurationState(
 
 private data class GeneralPreferencesState(
     val appThemeMode: AppThemeMode,
-    val burnInProtectionEnabled: Boolean
+    val burnInProtectionEnabled: Boolean,
+    val hapticFeedback: HapticFeedbackSettings
 )
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
@@ -106,6 +110,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val installedAppsRepository = InstalledAppsRepository(application)
     private val detector = ForegroundAppDetector(application)
     private val buttonSettingsUseCase = ButtonSettingsUseCase()
+    private val hapticFeedbackPlayer = HapticFeedbackPlayer(application)
     private val positionBackgroundImageLoader = PositionBackgroundImageLoader(application.contentResolver)
     private val searchQuery = MutableStateFlow("")
     private val editMode = MutableStateFlow(false)
@@ -158,9 +163,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private val generalPreferencesFlow: Flow<GeneralPreferencesState> = combine(
         settingsRepository.appThemeModeFlow,
-        settingsRepository.burnInProtectionEnabledFlow
-    ) { appThemeMode, burnInProtectionEnabled ->
-        GeneralPreferencesState(appThemeMode, burnInProtectionEnabled)
+        settingsRepository.burnInProtectionEnabledFlow,
+        settingsRepository.hapticFeedbackFlow
+    ) { appThemeMode, burnInProtectionEnabled, hapticFeedback ->
+        GeneralPreferencesState(appThemeMode, burnInProtectionEnabled, hapticFeedback)
     }
 
     private val uiStateBaseFlow: Flow<MainUiState> =
@@ -242,7 +248,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             positionBackgroundAlpha = designConfiguration.positionBackgroundAlpha,
             installedApps = apps,
             appThemeMode = generalPreferences.appThemeMode,
-            burnInProtectionEnabled = generalPreferences.burnInProtectionEnabled
+            burnInProtectionEnabled = generalPreferences.burnInProtectionEnabled,
+            hapticFeedback = generalPreferences.hapticFeedback
         )
     }.stateIn(
         viewModelScope,
@@ -498,6 +505,21 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun setBurnInProtectionEnabled(enabled: Boolean) {
         viewModelScope.launch {
             settingsRepository.setBurnInProtectionEnabled(enabled)
+        }
+    }
+
+    fun setHapticFeedbackEnabled(enabled: Boolean) {
+        if (enabled) hapticFeedbackPlayer.play(uiState.value.hapticFeedback.strengthPercent)
+        viewModelScope.launch {
+            settingsRepository.setHapticFeedbackEnabled(enabled)
+        }
+    }
+
+    /** Saves the strength and plays one tick so the user feels the new value. */
+    fun setHapticFeedbackStrength(strengthPercent: Int) {
+        hapticFeedbackPlayer.play(strengthPercent)
+        viewModelScope.launch {
+            settingsRepository.setHapticFeedbackStrength(strengthPercent)
         }
     }
 

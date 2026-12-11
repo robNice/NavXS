@@ -76,6 +76,8 @@ fun MainTabsScreen(
     val selectedTabIndex = state.selectedTabIndex
     var helpOpen by remember { mutableStateOf(false) }
     var privacyOpen by remember { mutableStateOf(false) }
+    var supportOpen by remember { mutableStateOf(false) }
+    val uriHandler = LocalUriHandler.current
     val context = LocalContext.current
     val configuration = LocalConfiguration.current
     val versionName = remember(context) {
@@ -214,6 +216,8 @@ fun MainTabsScreen(
                             .padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 96.dp),
                         state = state,
                         onBurnInProtectionChange = viewModel::setBurnInProtectionEnabled,
+                        onHapticFeedbackEnabledChange = viewModel::setHapticFeedbackEnabled,
+                        onHapticFeedbackStrengthChange = viewModel::setHapticFeedbackStrength,
                         onAppThemeModeChange = viewModel::setAppThemeMode
                     )
                 }
@@ -221,13 +225,24 @@ fun MainTabsScreen(
                 AppFooter(
                     modifier = Modifier.align(Alignment.BottomCenter),
                     versionName = versionName,
-                    onOpenPrivacy = { privacyOpen = true }
+                    onOpenPrivacy = { privacyOpen = true },
+                    onOpenSupport = { supportOpen = true }
                 )
             }
         }
 
         if (helpOpen) {
             HelpDialog(onDismiss = { helpOpen = false })
+        }
+
+        if (supportOpen) {
+            SupportDialog(
+                onOpenKofi = {
+                    supportOpen = false
+                    uriHandler.openUri(KOFI_URL)
+                },
+                onDismiss = { supportOpen = false }
+            )
         }
 
         if (privacyOpen) {
@@ -318,9 +333,9 @@ private const val KOFI_URL = "https://ko-fi.com/robnice"
 private fun AppFooter(
     modifier: Modifier = Modifier,
     versionName: String,
-    onOpenPrivacy: () -> Unit
+    onOpenPrivacy: () -> Unit,
+    onOpenSupport: () -> Unit
 ) {
-    val uriHandler = LocalUriHandler.current
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -348,7 +363,7 @@ private fun AppFooter(
                 contentDescription = stringResource(R.string.footer_kofi),
                 modifier = Modifier
                     .clip(RoundedCornerShape(6.dp))
-                    .clickable { uriHandler.openUri(KOFI_URL) }
+                    .clickable(onClick = onOpenSupport)
                     .padding(4.dp)
                     .height(20.dp)
             )

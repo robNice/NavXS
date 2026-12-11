@@ -47,6 +47,14 @@
     <string name="footer_privacy">Privacy</string>
     <string name="footer_version">Version: %1$s</string>
     <string name="footer_kofi">Support NavXS on Ko-fi</string>
+    <string name="support_dialog_title">Support NavXS</string>
+    <string name="support_dialog_body_1">NavXS is a passion project that I develop and maintain in my spare time. I believe that useful software doesn\'t always need a price tag.</string>
+    <string name="support_dialog_body_2">If you enjoy using NavXS and would like to show your appreciation, you can optionally support my work with a coffee on Ko-fi.</string>
+    <string name="support_dialog_body_3">Your support is never expected, but always appreciated.</string>
+    <string name="support_dialog_body_4">Thank you for using NavXS!</string>
+    <string name="support_dialog_button">Support me on Ko-fi</string>
+    <string name="support_dialog_browser_hint">Ko-fi will open in your web browser.</string>
+    <string name="support_dialog_close">Close</string>
     <string name="privacy_dialog_title">Privacy</string>
     <string name="privacy_dialog_message">NavXS processes the current foreground package name locally on your device to decide whether the overlay should be shown. No app selection or foreground-app data is sent to external services.</string>
     <string name="apps_search_hint">Search apps</string>
@@ -125,6 +133,11 @@
     <string name="general_burn_in_section">Burn-in protection</string>
     <string name="general_burn_in_title">Reduce burn-in risk</string>
     <string name="general_burn_in_description">After about 45 seconds without input the button background is hidden and the icon is shown more faintly. A touch immediately restores the configured appearance. This reduces the risk of burn-in but cannot prevent it completely.</string>
+    <string name="general_haptic_section">Haptic feedback</string>
+    <string name="general_haptic_title">Vibrate on touch</string>
+    <string name="general_haptic_description">The NavXS buttons vibrate briefly when touched. Applies to all selected apps.</string>
+    <string name="general_haptic_strength">Strength</string>
+    <string name="general_haptic_strength_value">%1$d%%</string>
     <string name="general_appearance_section">Appearance</string>
     <string name="general_color_scheme">Colour scheme</string>
     <string name="general_color_scheme_description">Applies to the NavXS user interface only, not to the configured overlay colours.</string>
@@ -136,6 +149,7 @@
     <string name="help_body_individual">This switch appears only when an app is selected. Switched off, the app follows the Default layout and all controls below are shown greyed out with the values that are actually in effect. Switched on, the app gets its own complete design and layout, and only that app is affected by your changes. The first time you switch it on the current Default layout is copied, so nothing changes visually. Switching it off keeps your individual values for later.</string>
     <string name="help_body_copy_from">Copies a complete design and layout from another configuration into the one you are editing. This is a one-time copy: later changes to the source are not passed on. The current values of the target are replaced, so you are asked to confirm with OK before anything is copied.</string>
     <string name="help_body_burn_in">Reduces the risk of screen burn-in on OLED displays. After about 45 seconds without input the button background is hidden completely and the icon is shown more faintly, never brighter than the opacity you configured. The first touch immediately restores the configured appearance and still performs the tap. The timer only runs while the real overlay is visible and the screen is on; the preview and the positioning editor are never affected. Your stored button settings are left untouched.</string>
+    <string name="help_body_haptic" formatted="false">When enabled, every NavXS button vibrates briefly as soon as you touch it, in every selected app. The strength slider goes from 0 to 200 %: at 0 % nothing vibrates, up to 100 % the tick gets stronger, and above 100 % the vibrator already runs at full power, so the pulse gets longer and feels more pronounced. When you release the slider, the new strength plays once as a sample. The vibration uses the system category for touch feedback: if touch vibration is turned off in the system settings, the device may suppress it. The previews inside NavXS do not vibrate.</string>
     <string name="help_body_color_scheme">Sets the colour scheme of the NavXS interface itself: System follows the device setting and reacts to changes while the app is running, Light and Dark force one of the two. This never affects the colours you configured for the real overlay buttons.</string>
     <string name="help_sub_configuration">Choosing the configuration</string>
     <string name="help_body_position_background_per_config">The background belongs to the configuration you are editing: the default layout and every app with its own design and layout keep their own screenshot and their own opacity.</string>

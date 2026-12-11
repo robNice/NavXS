@@ -15,6 +15,8 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import de.robnice.navxs.data.models.AppOverlayConfiguration
 import de.robnice.navxs.data.models.AppThemeMode
+import de.robnice.navxs.data.models.HapticFeedbackSettings
+import de.robnice.navxs.domain.HapticFeedbackPolicy
 import de.robnice.navxs.data.models.NavButtonType
 import de.robnice.navxs.data.models.OverlayButtonConfig
 import de.robnice.navxs.data.models.OverlaySettings
@@ -48,6 +50,13 @@ class SettingsRepository(
 
     val burnInProtectionEnabledFlow: Flow<Boolean> = preferencesFlow.map { preferences ->
         preferences[Keys.BurnInProtectionEnabled] ?: false
+    }
+
+    val hapticFeedbackFlow: Flow<HapticFeedbackSettings> = preferencesFlow.map { preferences ->
+        HapticFeedbackSettings(
+            enabled = preferences[Keys.HapticFeedbackEnabled] ?: false,
+            strengthPercent = HapticFeedbackPolicy.sanitizeStrength(preferences[Keys.HapticFeedbackStrength])
+        )
     }
 
     val selectedAppsFlow: Flow<Set<String>> = preferencesFlow
@@ -134,6 +143,18 @@ class SettingsRepository(
     suspend fun setBurnInProtectionEnabled(enabled: Boolean) {
         dataStore.edit { preferences ->
             preferences[Keys.BurnInProtectionEnabled] = enabled
+        }
+    }
+
+    suspend fun setHapticFeedbackEnabled(enabled: Boolean) {
+        dataStore.edit { preferences ->
+            preferences[Keys.HapticFeedbackEnabled] = enabled
+        }
+    }
+
+    suspend fun setHapticFeedbackStrength(strengthPercent: Int) {
+        dataStore.edit { preferences ->
+            preferences[Keys.HapticFeedbackStrength] = HapticFeedbackPolicy.sanitizeStrength(strengthPercent)
         }
     }
 
@@ -338,6 +359,8 @@ class SettingsRepository(
         val ConfiguredAppPackages = stringPreferencesKey("configured_app_packages")
         val AppThemeMode = stringPreferencesKey("app_theme_mode")
         val BurnInProtectionEnabled = booleanPreferencesKey("burn_in_protection_enabled")
+        val HapticFeedbackEnabled = booleanPreferencesKey("haptic_feedback_enabled")
+        val HapticFeedbackStrength = intPreferencesKey("haptic_feedback_strength")
 
         fun activeKey(type: NavButtonType) = booleanPreferencesKey("${type.name.lowercase()}_active")
         fun colorKey(type: NavButtonType) = longPreferencesKey("${type.name.lowercase()}_color")
