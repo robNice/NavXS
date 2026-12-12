@@ -1,0 +1,348 @@
+<en-US>
+New: more compact Design tab
+• App picker, copy icon and “Individual layout” in one compact header
+• Edit mode opens from a new tab with move arrows
+• The editor briefly labels its tools when it opens
+• Help updated
+
+New: haptic feedback
+• NavXS buttons can vibrate briefly when touched – turn it on in the Settings tab.
+• Adjustable strength from 0 to 200 %.
+• New help section with screenshot.
+</en-US>
+<ar>
+جديد: تبويب تصميم أكثر إحكامًا
+• اختيار التطبيق وأيقونة النسخ و«تخطيط فردي» في رأس واحد مدمج
+• يُفتح وضع التحرير من لسان جديد بأسهم التحريك
+• يعرض المحرر أسماء أدواته لفترة قصيرة عند فتحه
+• تحديث المساعدة
+
+جديد: الاستجابة اللمسية
+• يمكن لأزرار NavXS أن تهتز لفترة قصيرة عند لمسها – فعّل الميزة من تبويب الإعدادات.
+• قوة اهتزاز قابلة للتعديل من 0 إلى 200 %.
+• قسم مساعدة جديد مع لقطة شاشة.
+</ar>
+<cs-CZ>
+Novinka: kompaktnější karta Vzhled
+• Výběr aplikace, ikona kopírování a „Individuální rozvržení“ v jedné kompaktní hlavičce
+• Režim úprav se otevírá z nové záložky se šipkami
+• Editor po otevření krátce popíše své nástroje
+• Aktualizovaná nápověda
+
+Novinka: haptická odezva
+• Tlačítka NavXS mohou při dotyku krátce zavibrovat – zapněte to na kartě Nastavení.
+• Nastavitelná síla od 0 do 200 %.
+• Nová sekce nápovědy se snímkem obrazovky.
+</cs-CZ>
+<da-DK>
+Nyt: mere kompakt Design-fane
+• Appvalg, kopiikon og “Individuelt layout” i ét kompakt hoved
+• Redigeringstilstand åbnes fra en ny fane med flyttepile
+• Editoren viser kort navnene på sine værktøjer, når den åbner
+• Opdateret hjælp
+
+Nyt: haptisk feedback
+• NavXS-knapperne kan vibrere kort, når de berøres – slå det til under fanen Indstillinger.
+• Justerbar styrke fra 0 til 200 %.
+• Nyt hjælpeafsnit med skærmbillede.
+</da-DK>
+<de-DE>
+Neu: kompakterer Design-Reiter
+• App-Auswahl, Kopiersymbol und „Individuelles Layout“ in einer kompakten Kopfzeile
+• Der Edit-Mode öffnet sich über eine neue Lasche mit Pfeilkreuz
+• Der Editor beschriftet beim Öffnen kurz seine Werkzeuge
+• Hilfe aktualisiert
+
+Neu: Haptisches Feedback
+• Die NavXS-Buttons können bei Berührung kurz vibrieren – einschalten im Reiter Einstellungen.
+• Stärke einstellbar von 0 bis 200 %.
+• Neuer Hilfeabschnitt mit Screenshot.
+</de-DE>
+<es-419>
+Novedad: pestaña Diseño más compacta
+• Selector de app, icono de copiar y “Diseño individual” en una cabecera compacta
+• El modo de edición se abre desde una nueva pestaña con flechas
+• El editor muestra brevemente los nombres de sus herramientas al abrirse
+• Ayuda actualizada
+
+Novedad: respuesta háptica
+• Los botones de NavXS pueden vibrar brevemente al tocarlos; actívalo en la pestaña Configuración.
+• Intensidad ajustable de 0 a 200 %.
+• Nueva sección de ayuda con captura de pantalla.
+</es-419>
+<es-ES>
+Novedad: pestaña Diseño más compacta
+• Selector de aplicación, icono de copiar y “Diseño individual” en una cabecera compacta
+• El modo de edición se abre desde una nueva pestaña con flechas
+• El editor muestra brevemente los nombres de sus herramientas al abrirse
+• Ayuda actualizada
+
+Novedad: respuesta háptica
+• Los botones de NavXS pueden vibrar brevemente al tocarlos; actívalo en la pestaña Ajustes.
+• Intensidad ajustable de 0 a 200 %.
+• Nueva sección de ayuda con captura de pantalla.
+</es-ES>
+<fi-FI>
+Uutta: tiiviimpi Ulkoasu-välilehti
+• Sovelluksen valinta, kopiointikuvake ja ”Oma asettelu” yhdessä tiiviissä otsakkeessa
+• Muokkaustila avautuu uudesta nuolikuvakkeen välilehdestä
+• Editori näyttää avautuessaan hetken työkalujensa nimet
+• Päivitetty ohje
+
+Uutta: haptinen palaute
+• NavXS-painikkeet voivat värähtää lyhyesti kosketettaessa – ota käyttöön Asetukset-välilehdellä.
+• Säädettävä voimakkuus 0–200 %.
+• Uusi ohjeosio kuvakaappauksella.
+</fi-FI>
+<fr-FR>
+Nouveau : onglet Design plus compact
+• Choix de l'app, icône de copie et « Disposition individuelle » dans un en-tête compact
+• Le mode édition s'ouvre depuis un nouvel onglet à flèches
+• À l'ouverture, l'éditeur affiche brièvement le nom de ses outils
+• Aide mise à jour
+
+Nouveau : retour haptique
+• Les boutons NavXS peuvent vibrer brièvement au toucher – à activer dans l'onglet Paramètres.
+• Intensité réglable de 0 à 200 %.
+• Nouvelle section d'aide avec capture d'écran.
+</fr-FR>
+<hi-IN>
+नया: ज़्यादा कॉम्पैक्ट डिज़ाइन टैब
+• ऐप चयन, कॉपी आइकन और “अलग लेआउट” एक कॉम्पैक्ट हेडर में
+• एडिट मोड अब तीरों वाले नए टैब से खुलता है
+• खुलते समय एडिटर कुछ पल के लिए अपने टूल्स के नाम दिखाता है
+• सहायता अपडेट की गई
+
+नया: हैप्टिक फ़ीडबैक
+• छूने पर NavXS बटन थोड़ी देर के लिए वाइब्रेट कर सकते हैं – इसे सेटिंग्स टैब में चालू करें।
+• 0 से 200 % तक समायोज्य तीव्रता।
+• स्क्रीनशॉट के साथ नया सहायता अनुभाग।
+</hi-IN>
+<hu-HU>
+Újdonság: kompaktabb Megjelenés lap
+• Alkalmazásválasztó, másolás ikon és „Egyéni elrendezés” egy kompakt fejlécben
+• A szerkesztő mód egy új, nyilas fülről nyílik
+• Megnyitáskor a szerkesztő röviden kiírja eszközei nevét
+• Frissített súgó
+
+Újdonság: haptikus visszajelzés
+• A NavXS gombjai érintéskor röviden rezeghetnek – a Beállítások lapon kapcsolható be.
+• Állítható erősség 0 és 200 % között.
+• Új súgószakasz képernyőképpel.
+</hu-HU>
+<id>
+Baru: tab Desain yang lebih ringkas
+• Pemilih aplikasi, ikon salin, dan “Tata letak sendiri” dalam satu header ringkas
+• Mode edit dibuka dari tab baru bergambar panah
+• Editor sebentar menampilkan nama alatnya saat dibuka
+• Bantuan diperbarui
+
+Baru: umpan balik haptik
+• Tombol NavXS dapat bergetar singkat saat disentuh – aktifkan di tab Setelan.
+• Kekuatan dapat diatur dari 0 hingga 200 %.
+• Bagian bantuan baru dengan tangkapan layar.
+</id>
+<it-IT>
+Novità: scheda Design più compatta
+• Selettore app, icona di copia e “Layout individuale” in un'intestazione compatta
+• La modalità modifica si apre da una nuova linguetta con frecce
+• All'apertura l'editor mostra brevemente i nomi dei suoi strumenti
+• Guida aggiornata
+
+Novità: feedback aptico
+• I pulsanti di NavXS possono vibrare brevemente al tocco – attivalo nella scheda Impostazioni.
+• Intensità regolabile da 0 a 200 %.
+• Nuova sezione della guida con screenshot.
+</it-IT>
+<iw-IL>
+חדש: לשונית עיצוב קומפקטית יותר
+• בחירת אפליקציה, סמל העתקה ו„פריסה אישית” בכותרת קומפקטית אחת
+• מצב העריכה נפתח מלשונית חדשה עם חיצים
+• בעת הפתיחה העורך מציג לרגע את שמות הכלים
+• העזרה עודכנה
+
+חדש: משוב רטט
+• כפתורי NavXS יכולים לרטוט קצרות בעת נגיעה – הפעילו זאת בכרטיסייה הגדרות.
+• עוצמה מתכווננת מ-0 עד 200%.
+• סעיף עזרה חדש עם צילום מסך.
+</iw-IL>
+<ja-JP>
+新機能：よりコンパクトになったデザインタブ
+• アプリ選択、コピーアイコン、「個別レイアウト」を1つのヘッダーに集約
+• 編集モードは矢印アイコンの新しいタブから開きます
+• エディターを開くと、ツール名が少しの間表示されます
+• ヘルプを更新
+
+新機能：触覚フィードバック
+• NavXS のボタンに触れると短く振動させられます（設定タブでオン）。
+• 強さは 0〜200 % で調整可能。
+• スクリーンショット付きの新しいヘルプ項目。
+</ja-JP>
+<ko-KR>
+새 기능: 더 간결해진 디자인 탭
+• 앱 선택, 복사 아이콘, „개별 레이아웃”을 하나의 간결한 헤더에 배치
+• 편집 모드는 화살표가 있는 새 탭에서 열립니다
+• 편집기를 열면 도구 이름이 잠시 표시됩니다
+• 도움말 업데이트
+
+새 기능: 햅틱 피드백
+• NavXS 버튼을 터치하면 짧게 진동하도록 설정할 수 있습니다 – 설정 탭에서 켜세요.
+• 강도를 0~200 %로 조절할 수 있습니다.
+• 스크린샷이 포함된 새 도움말 섹션.
+</ko-KR>
+<nl-NL>
+Nieuw: compacter tabblad Ontwerp
+• App-keuze, kopieerpictogram en ‘Eigen indeling’ in één compacte kop
+• De bewerkmodus opent via een nieuw lipje met pijlen
+• Bij het openen toont de editor kort de namen van zijn gereedschappen
+• Hulp bijgewerkt
+
+Nieuw: haptische feedback
+• De NavXS-knoppen kunnen kort trillen bij aanraking – zet het aan op het tabblad Instellingen.
+• Instelbare sterkte van 0 tot 200 %.
+• Nieuw helponderdeel met screenshot.
+</nl-NL>
+<no-NO>
+Nytt: mer kompakt Design-fane
+• Appvalg, kopiikon og «Eget oppsett» i én kompakt topplinje
+• Redigeringsmodus åpnes fra en ny fane med flyttepiler
+• Redigeringsverktøyet viser kort navnene på verktøyene når det åpnes
+• Oppdatert hjelp
+
+Nytt: haptisk tilbakemelding
+• NavXS-knappene kan vibrere kort når de berøres – slå det på i fanen Innstillinger.
+• Justerbar styrke fra 0 til 200 %.
+• Ny hjelpeseksjon med skjermbilde.
+</no-NO>
+<pl-PL>
+Nowość: bardziej zwarta karta Wygląd
+• Wybór aplikacji, ikona kopiowania i „Indywidualny układ” w jednym zwartym nagłówku
+• Tryb edycji otwiera się z nowej zakładki ze strzałkami
+• Po otwarciu edytor na chwilę podpisuje swoje narzędzia
+• Zaktualizowana pomoc
+
+Nowość: wibracje dotykowe
+• Przyciski NavXS mogą krótko wibrować po dotknięciu – włącz to na karcie Ustawienia.
+• Regulowana siła od 0 do 200 %.
+• Nowa sekcja pomocy ze zrzutem ekranu.
+</pl-PL>
+<pt-BR>
+Novidade: aba Design mais compacta
+• Seletor de app, ícone de copiar e “Layout individual” em um cabeçalho compacto
+• O modo de edição abre por uma nova aba com setas
+• Ao abrir, o editor mostra rapidamente os nomes das ferramentas
+• Ajuda atualizada
+
+Novidade: resposta tátil
+• Os botões do NavXS podem vibrar brevemente ao serem tocados – ative na aba Configurações.
+• Intensidade ajustável de 0 a 200 %.
+• Nova seção de ajuda com captura de tela.
+</pt-BR>
+<ro>
+Nou: fila Design mai compactă
+• Alegerea aplicației, pictograma de copiere și „Aspect individual” într-un antet compact
+• Modul de editare se deschide dintr-o filă nouă cu săgeți
+• La deschidere, editorul afișează scurt numele instrumentelor
+• Ajutor actualizat
+
+Nou: feedback haptic
+• Butoanele NavXS pot vibra scurt la atingere – activează funcția în fila Setări.
+• Intensitate reglabilă de la 0 la 200 %.
+• Secțiune nouă de ajutor cu captură de ecran.
+</ro>
+<ru-RU>
+Новое: более компактная вкладка «Дизайн»
+• Выбор приложения, значок копирования и «Индивидуальный макет» в одной компактной шапке
+• Режим редактирования открывается с новой вкладки со стрелками
+• При открытии редактор ненадолго подписывает свои инструменты
+• Обновлена справка
+
+Новое: тактильный отклик
+• Кнопки NavXS могут коротко вибрировать при касании – включается на вкладке «Настройки».
+• Сила регулируется от 0 до 200 %.
+• Новый раздел справки со снимком экрана.
+</ru-RU>
+<sk>
+Novinka: kompaktnejšia karta Vzhľad
+• Výber aplikácie, ikona kopírovania a „Vlastné rozloženie“ v jednej kompaktnej hlavičke
+• Režim úprav sa otvára z novej záložky so šípkami
+• Editor po otvorení krátko popíše svoje nástroje
+• Aktualizovaný pomocník
+
+Novinka: haptická odozva
+• Tlačidlá NavXS môžu pri dotyku krátko zavibrovať – zapnite to na karte Nastavenia.
+• Nastaviteľná sila od 0 do 200 %.
+• Nová sekcia pomocníka so snímkou obrazovky.
+</sk>
+<sv-SE>
+Nytt: mer kompakt Design-flik
+• Appval, kopieringsikon och ”Egen layout” i ett kompakt sidhuvud
+• Redigeringsläget öppnas från en ny flik med flyttpilar
+• Redigeraren visar kort namnen på sina verktyg när den öppnas
+• Uppdaterad hjälp
+
+Nytt: haptisk återkoppling
+• NavXS-knapparna kan vibrera kort vid beröring – slå på det under fliken Inställningar.
+• Justerbar styrka från 0 till 200 %.
+• Nytt hjälpavsnitt med skärmbild.
+</sv-SE>
+<th>
+ใหม่: แท็บดีไซน์ที่กะทัดรัดขึ้น
+• การเลือกแอป ไอคอนคัดลอก และ “เลย์เอาต์แยก” อยู่ในส่วนหัวเดียว
+• เปิดโหมดแก้ไขจากแท็บใหม่ที่มีลูกศร
+• เมื่อเปิด ตัวแก้ไขจะแสดงชื่อเครื่องมือสักครู่
+• อัปเดตความช่วยเหลือ
+
+ใหม่: การตอบสนองแบบสัมผัส
+• ปุ่ม NavXS สั่นสั้น ๆ เมื่อแตะได้ – เปิดใช้งานในแท็บการตั้งค่า
+• ปรับความแรงได้ตั้งแต่ 0 ถึง 200 %
+• ส่วนความช่วยเหลือใหม่พร้อมภาพหน้าจอ
+</th>
+<tr-TR>
+Yeni: daha derli toplu Tasarım sekmesi
+• Uygulama seçimi, kopyalama simgesi ve “Bireysel düzen” tek bir kompakt başlıkta
+• Düzenleme modu oklu yeni bir sekmeden açılır
+• Düzenleyici açılırken araçlarının adlarını kısa süre gösterir
+• Yardım güncellendi
+
+Yeni: dokunsal geri bildirim
+• NavXS düğmeleri dokunulduğunda kısa süre titreyebilir – Ayarlar sekmesinden açın.
+• %0 ile %200 arasında ayarlanabilir güç.
+• Ekran görüntülü yeni yardım bölümü.
+</tr-TR>
+<uk>
+Нове: компактніша вкладка «Дизайн»
+• Вибір застосунку, значок копіювання та «Індивідуальний макет» в одному компактному заголовку
+• Режим редагування відкривається з нової вкладки зі стрілками
+• Після відкриття редактор ненадовго підписує свої інструменти
+• Оновлено довідку
+
+Нове: тактильний відгук
+• Кнопки NavXS можуть коротко вібрувати під час дотику – увімкніть на вкладці «Налаштування».
+• Сила регулюється від 0 до 200 %.
+• Новий розділ довідки зі знімком екрана.
+</uk>
+<vi>
+Mới: thẻ Thiết kế gọn hơn
+• Chọn ứng dụng, biểu tượng sao chép và “Bố cục riêng” trong một tiêu đề gọn
+• Chế độ chỉnh sửa mở từ một thẻ mới có mũi tên
+• Khi mở, trình chỉnh sửa hiển thị tên công cụ trong giây lát
+• Cập nhật trợ giúp
+
+Mới: phản hồi xúc giác
+• Các nút NavXS có thể rung nhẹ khi chạm – bật trong thẻ Cài đặt.
+• Cường độ điều chỉnh từ 0 đến 200 %.
+• Mục trợ giúp mới kèm ảnh chụp màn hình.
+</vi>
+<zh-CN>
+新功能：更紧凑的“设计”标签页
+• 应用选择、复制图标和“独立布局”整合到一个紧凑的标题栏
+• 通过带箭头的新侧边标签进入编辑模式
+• 编辑器打开时会短暂显示各工具名称
+• 帮助已更新
+
+新功能：触感反馈
+• 触摸 NavXS 按钮时可短暂振动——在“设置”标签页中开启。
+• 强度可在 0 至 200 % 之间调节。
+• 新增带截图的帮助章节。
+</zh-CN>
