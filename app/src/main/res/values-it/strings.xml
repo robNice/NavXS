@@ -106,7 +106,11 @@
     <string name="settings_color_green">Verde</string>
     <string name="settings_color_blue">Blu</string>
     <string name="settings_done">Fatto</string>
-    <string name="settings_drag_hint">Trascina il pulsante selezionato nella sua posizione reale nell\'overlay.</string>
+    <string name="settings_drag_hint">Trascina un pulsante nella sua posizione reale nell\'overlay.</string>
+    <string name="edit_toolbar_label_done">Fatto</string>
+    <string name="edit_toolbar_label_reset">Ripristina</string>
+    <string name="edit_toolbar_label_precision">Precisione</string>
+    <string name="edit_toolbar_label_background">Sfondo</string>
     <string name="settings_position_button">Posiziona pulsanti</string>
     <string name="button_back">Indietro</string>
     <string name="button_home">Home</string>
@@ -121,9 +125,10 @@
     <string name="position_value">%1$d px</string>
     <string name="tab_design_layout">Design</string>
     <string name="settings_default_layout">Layout predefinito</string>
-    <string name="settings_configuration_for">Configurazione per</string>
     <string name="settings_individual_design_layout">Design e layout individuali</string>
+    <string name="settings_individual_layout_short">Layout individuale</string>
     <string name="settings_individual_design_layout_description">Assegna a questa app pulsanti, posizioni e colori propri. Se disattivato viene usato il layout predefinito.</string>
+    <string name="settings_individual_info">Ulteriori informazioni</string>
     <string name="settings_copy_from">Copia da …</string>
     <string name="settings_copy_dialog_title">Copia design e layout</string>
     <string name="settings_copy_dialog_warning">I valori attuali della configurazione di destinazione vengono sostituiti.</string>

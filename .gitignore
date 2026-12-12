@@ -27,3 +27,4 @@ local.properties
 /tmp/
 /screenshots/
 /.claude/
+__pycache__/

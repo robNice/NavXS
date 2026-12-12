@@ -1,0 +1,174 @@
+<en-US>
+New: haptic feedback
+• NavXS buttons can vibrate briefly when touched – turn it on in the Settings tab.
+• Adjustable strength from 0 to 200 %.
+• New help section with screenshot.
+</en-US>
+<ar>
+جديد: الاستجابة اللمسية
+• يمكن لأزرار NavXS أن تهتز لفترة قصيرة عند لمسها – فعّل الميزة من تبويب الإعدادات.
+• قوة اهتزاز قابلة للتعديل من 0 إلى 200 %.
+• قسم مساعدة جديد مع لقطة شاشة.
+</ar>
+<cs-CZ>
+Novinka: haptická odezva
+• Tlačítka NavXS mohou při dotyku krátce zavibrovat – zapněte to na kartě Nastavení.
+• Nastavitelná síla od 0 do 200 %.
+• Nová sekce nápovědy se snímkem obrazovky.
+</cs-CZ>
+<da-DK>
+Nyt: haptisk feedback
+• NavXS-knapperne kan vibrere kort, når de berøres – slå det til under fanen Indstillinger.
+• Justerbar styrke fra 0 til 200 %.
+• Nyt hjælpeafsnit med skærmbillede.
+</da-DK>
+<de-DE>
+Neu: Haptisches Feedback
+• Die NavXS-Buttons können bei Berührung kurz vibrieren – einschalten im Reiter Einstellungen.
+• Stärke einstellbar von 0 bis 200 %.
+• Neuer Hilfeabschnitt mit Screenshot.
+</de-DE>
+<es-419>
+Novedad: respuesta háptica
+• Los botones de NavXS pueden vibrar brevemente al tocarlos; actívalo en la pestaña Configuración.
+• Intensidad ajustable de 0 a 200 %.
+• Nueva sección de ayuda con captura de pantalla.
+</es-419>
+<es-ES>
+Novedad: respuesta háptica
+• Los botones de NavXS pueden vibrar brevemente al tocarlos; actívalo en la pestaña Ajustes.
+• Intensidad ajustable de 0 a 200 %.
+• Nueva sección de ayuda con captura de pantalla.
+</es-ES>
+<fi-FI>
+Uutta: haptinen palaute
+• NavXS-painikkeet voivat värähtää lyhyesti kosketettaessa – ota käyttöön Asetukset-välilehdellä.
+• Säädettävä voimakkuus 0–200 %.
+• Uusi ohjeosio kuvakaappauksella.
+</fi-FI>
+<fr-FR>
+Nouveau : retour haptique
+• Les boutons NavXS peuvent vibrer brièvement au toucher – à activer dans l'onglet Paramètres.
+• Intensité réglable de 0 à 200 %.
+• Nouvelle section d'aide avec capture d'écran.
+</fr-FR>
+<hi-IN>
+नया: हैप्टिक फ़ीडबैक
+• छूने पर NavXS बटन थोड़ी देर के लिए वाइब्रेट कर सकते हैं – इसे सेटिंग्स टैब में चालू करें।
+• 0 से 200 % तक समायोज्य तीव्रता।
+• स्क्रीनशॉट के साथ नया सहायता अनुभाग।
+</hi-IN>
+<hu-HU>
+Újdonság: haptikus visszajelzés
+• A NavXS gombjai érintéskor röviden rezeghetnek – a Beállítások lapon kapcsolható be.
+• Állítható erősség 0 és 200 % között.
+• Új súgószakasz képernyőképpel.
+</hu-HU>
+<id>
+Baru: umpan balik haptik
+• Tombol NavXS dapat bergetar singkat saat disentuh – aktifkan di tab Setelan.
+• Kekuatan dapat diatur dari 0 hingga 200 %.
+• Bagian bantuan baru dengan tangkapan layar.
+</id>
+<it-IT>
+Novità: feedback aptico
+• I pulsanti di NavXS possono vibrare brevemente al tocco – attivalo nella scheda Impostazioni.
+• Intensità regolabile da 0 a 200 %.
+• Nuova sezione della guida con screenshot.
+</it-IT>
+<iw-IL>
+חדש: משוב רטט
+• כפתורי NavXS יכולים לרטוט קצרות בעת נגיעה – הפעילו זאת בכרטיסייה הגדרות.
+• עוצמה מתכווננת מ-0 עד 200%.
+• סעיף עזרה חדש עם צילום מסך.
+</iw-IL>
+<ja-JP>
+新機能：触覚フィードバック
+• NavXS のボタンに触れると短く振動させられます（設定タブでオン）。
+• 強さは 0〜200 % で調整可能。
+• スクリーンショット付きの新しいヘルプ項目。
+</ja-JP>
+<ko-KR>
+새 기능: 햅틱 피드백
+• NavXS 버튼을 터치하면 짧게 진동하도록 설정할 수 있습니다 – 설정 탭에서 켜세요.
+• 강도를 0~200 %로 조절할 수 있습니다.
+• 스크린샷이 포함된 새 도움말 섹션.
+</ko-KR>
+<nl-NL>
+Nieuw: haptische feedback
+• De NavXS-knoppen kunnen kort trillen bij aanraking – zet het aan op het tabblad Instellingen.
+• Instelbare sterkte van 0 tot 200 %.
+• Nieuw helponderdeel met screenshot.
+</nl-NL>
+<no-NO>
+Nytt: haptisk tilbakemelding
+• NavXS-knappene kan vibrere kort når de berøres – slå det på i fanen Innstillinger.
+• Justerbar styrke fra 0 til 200 %.
+• Ny hjelpeseksjon med skjermbilde.
+</no-NO>
+<pl-PL>
+Nowość: wibracje dotykowe
+• Przyciski NavXS mogą krótko wibrować po dotknięciu – włącz to na karcie Ustawienia.
+• Regulowana siła od 0 do 200 %.
+• Nowa sekcja pomocy ze zrzutem ekranu.
+</pl-PL>
+<pt-BR>
+Novidade: resposta tátil
+• Os botões do NavXS podem vibrar brevemente ao serem tocados – ative na aba Configurações.
+• Intensidade ajustável de 0 a 200 %.
+• Nova seção de ajuda com captura de tela.
+</pt-BR>
+<ro>
+Nou: feedback haptic
+• Butoanele NavXS pot vibra scurt la atingere – activează funcția în fila Setări.
+• Intensitate reglabilă de la 0 la 200 %.
+• Secțiune nouă de ajutor cu captură de ecran.
+</ro>
+<ru-RU>
+Новое: тактильный отклик
+• Кнопки NavXS могут коротко вибрировать при касании – включается на вкладке «Настройки».
+• Сила регулируется от 0 до 200 %.
+• Новый раздел справки со снимком экрана.
+</ru-RU>
+<sk>
+Novinka: haptická odozva
+• Tlačidlá NavXS môžu pri dotyku krátko zavibrovať – zapnite to na karte Nastavenia.
+• Nastaviteľná sila od 0 do 200 %.
+• Nová sekcia pomocníka so snímkou obrazovky.
+</sk>
+<sv-SE>
+Nytt: haptisk återkoppling
+• NavXS-knapparna kan vibrera kort vid beröring – slå på det under fliken Inställningar.
+• Justerbar styrka från 0 till 200 %.
+• Nytt hjälpavsnitt med skärmbild.
+</sv-SE>
+<th>
+ใหม่: การตอบสนองแบบสัมผัส
+• ปุ่ม NavXS สั่นสั้น ๆ เมื่อแตะได้ – เปิดใช้งานในแท็บการตั้งค่า
+• ปรับความแรงได้ตั้งแต่ 0 ถึง 200 %
+• ส่วนความช่วยเหลือใหม่พร้อมภาพหน้าจอ
+</th>
+<tr-TR>
+Yeni: dokunsal geri bildirim
+• NavXS düğmeleri dokunulduğunda kısa süre titreyebilir – Ayarlar sekmesinden açın.
+• %0 ile %200 arasında ayarlanabilir güç.
+• Ekran görüntülü yeni yardım bölümü.
+</tr-TR>
+<uk>
+Нове: тактильний відгук
+• Кнопки NavXS можуть коротко вібрувати під час дотику – увімкніть на вкладці «Налаштування».
+• Сила регулюється від 0 до 200 %.
+• Новий розділ довідки зі знімком екрана.
+</uk>
+<vi>
+Mới: phản hồi xúc giác
+• Các nút NavXS có thể rung nhẹ khi chạm – bật trong thẻ Cài đặt.
+• Cường độ điều chỉnh từ 0 đến 200 %.
+• Mục trợ giúp mới kèm ảnh chụp màn hình.
+</vi>
+<zh-CN>
+新功能：触感反馈
+• 触摸 NavXS 按钮时可短暂振动——在“设置”标签页中开启。
+• 强度可在 0 至 200 % 之间调节。
+• 新增带截图的帮助章节。
+</zh-CN>

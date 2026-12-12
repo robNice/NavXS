@@ -106,7 +106,11 @@
     <string name="settings_color_green">緑</string>
     <string name="settings_color_blue">青</string>
     <string name="settings_done">完了</string>
-    <string name="settings_drag_hint">選択したボタンをオーバーレイの実際の位置にドラッグしてください。</string>
+    <string name="settings_drag_hint">ボタンをオーバーレイの実際の位置にドラッグしてください。</string>
+    <string name="edit_toolbar_label_done">完了</string>
+    <string name="edit_toolbar_label_reset">リセット</string>
+    <string name="edit_toolbar_label_precision">精密</string>
+    <string name="edit_toolbar_label_background">背景</string>
     <string name="settings_position_button">ボタンを配置</string>
     <string name="button_back">戻る</string>
     <string name="button_home">ホーム</string>
@@ -121,9 +125,10 @@
     <string name="position_value">%1$d px</string>
     <string name="tab_design_layout">デザイン</string>
     <string name="settings_default_layout">デフォルトレイアウト</string>
-    <string name="settings_configuration_for">設定対象</string>
     <string name="settings_individual_design_layout">個別のデザインとレイアウト</string>
+    <string name="settings_individual_layout_short">個別レイアウト</string>
     <string name="settings_individual_design_layout_description">このアプリ専用のボタン、位置、色を設定します。オフの場合はデフォルトレイアウトが使われます。</string>
+    <string name="settings_individual_info">詳細情報</string>
     <string name="settings_copy_from">コピー元 …</string>
     <string name="settings_copy_dialog_title">デザインとレイアウトをコピー</string>
     <string name="settings_copy_dialog_warning">コピー先の現在の値は置き換えられます。</string>

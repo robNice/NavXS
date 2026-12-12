@@ -106,7 +106,11 @@
     <string name="settings_color_green">Yeşil</string>
     <string name="settings_color_blue">Mavi</string>
     <string name="settings_done">Bitti</string>
-    <string name="settings_drag_hint">Seçili düğmeyi katmandaki gerçek konumuna sürükleyin.</string>
+    <string name="settings_drag_hint">Bir düğmeyi katmandaki gerçek konumuna sürükleyin.</string>
+    <string name="edit_toolbar_label_done">Bitti</string>
+    <string name="edit_toolbar_label_reset">Sıfırla</string>
+    <string name="edit_toolbar_label_precision">Hassasiyet</string>
+    <string name="edit_toolbar_label_background">Arka plan</string>
     <string name="settings_position_button">Düğmeleri konumlandır</string>
     <string name="button_back">Geri</string>
     <string name="button_home">Ana Ekran</string>
@@ -121,9 +125,10 @@
     <string name="position_value">%1$d px</string>
     <string name="tab_design_layout">Tasarım</string>
     <string name="settings_default_layout">Varsayılan düzen</string>
-    <string name="settings_configuration_for">Şunun için yapılandırma</string>
     <string name="settings_individual_design_layout">Bireysel tasarım ve düzen</string>
+    <string name="settings_individual_layout_short">Bireysel düzen</string>
     <string name="settings_individual_design_layout_description">Bu uygulamaya kendi düğmelerini, konumlarını ve renklerini verir. Kapalıyken varsayılan düzen kullanılır.</string>
+    <string name="settings_individual_info">Daha fazla bilgi</string>
     <string name="settings_copy_from">Şuradan kopyala …</string>
     <string name="settings_copy_dialog_title">Tasarım ve düzeni kopyala</string>
     <string name="settings_copy_dialog_warning">Hedef yapılandırmanın mevcut değerleri değiştirilir.</string>

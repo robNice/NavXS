@@ -83,7 +83,11 @@
     <string name="settings_color_green">Vert</string>
     <string name="settings_color_blue">Bleu</string>
     <string name="settings_done">Terminé</string>
-    <string name="settings_drag_hint">Faites glisser le bouton sélectionné vers sa position réelle dans l\'overlay.</string>
+    <string name="settings_drag_hint">Faites glisser un bouton vers sa position réelle dans l\'overlay.</string>
+    <string name="edit_toolbar_label_done">Terminé</string>
+    <string name="edit_toolbar_label_reset">Réinitialiser</string>
+    <string name="edit_toolbar_label_precision">Précision</string>
+    <string name="edit_toolbar_label_background">Arrière-plan</string>
     <string name="settings_position_button">Positionner les boutons</string>
     <string name="button_back">Retour</string>
     <string name="button_home">Accueil</string>
@@ -121,9 +125,10 @@
     <string name="help_support_email_intro">Ou par e-mail :</string>
     <string name="tab_design_layout">Design</string>
     <string name="settings_default_layout">Disposition par défaut</string>
-    <string name="settings_configuration_for">Configuration pour</string>
     <string name="settings_individual_design_layout">Design et disposition individuels</string>
+    <string name="settings_individual_layout_short">Disposition individuelle</string>
     <string name="settings_individual_design_layout_description">Donne à cette application ses propres boutons, positions et couleurs. Si l\'option est désactivée, la disposition par défaut est utilisée.</string>
+    <string name="settings_individual_info">Plus d\'informations</string>
     <string name="settings_copy_from">Copier depuis …</string>
     <string name="settings_copy_dialog_title">Copier le design et la disposition</string>
     <string name="settings_copy_dialog_warning">Les valeurs actuelles de la configuration cible sont remplacées.</string>

@@ -107,7 +107,11 @@
     <string name="settings_color_green">Green</string>
     <string name="settings_color_blue">Blue</string>
     <string name="settings_done">Done</string>
-    <string name="settings_drag_hint">Drag the selected button to its real overlay position.</string>
+    <string name="settings_drag_hint">Drag a button to its real overlay position.</string>
+    <string name="edit_toolbar_label_done">Done</string>
+    <string name="edit_toolbar_label_reset">Reset</string>
+    <string name="edit_toolbar_label_precision">Precision</string>
+    <string name="edit_toolbar_label_background">Background</string>
     <string name="settings_position_button">Position buttons</string>
     <string name="button_back">Back</string>
     <string name="button_home">Home</string>
@@ -122,9 +126,10 @@
     <string name="position_value">%1$d px</string>
     <string name="tab_design_layout">Design</string>
     <string name="settings_default_layout">Default layout</string>
-    <string name="settings_configuration_for">Configuration for</string>
     <string name="settings_individual_design_layout">Individual design &amp; layout</string>
+    <string name="settings_individual_layout_short">Individual layout</string>
     <string name="settings_individual_design_layout_description">Give this app its own buttons, positions and colours. When switched off the default layout is used.</string>
+    <string name="settings_individual_info">More information</string>
     <string name="settings_copy_from">Copy from …</string>
     <string name="settings_copy_dialog_title">Copy design &amp; layout</string>
     <string name="settings_copy_dialog_warning">The current values of the target configuration are replaced.</string>

@@ -8,9 +8,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -199,6 +201,22 @@ class SettingsPositionOverlayTest {
         }
 
         composeRule.onNodeWithTag("position_drag_hint").assertIsDisplayed()
+        composeRule.onNodeWithTag("position_target_label").assertIsDisplayed()
+        composeRule.onAllNodesWithTag("position_toolbar_label").assertCountEquals(4)
+        listOf(
+            R.string.edit_toolbar_label_done,
+            R.string.edit_toolbar_label_reset,
+            R.string.edit_toolbar_label_precision,
+            R.string.edit_toolbar_label_background
+        ).forEach { label ->
+            composeRule.onNodeWithText(composeRule.activity.getString(label)).assertIsDisplayed()
+        }
+
+        composeRule.mainClock.advanceTimeBy(DragHintVisibleMillis + 1_000L)
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithTag("position_drag_hint").assertDoesNotExist()
+        composeRule.onAllNodesWithTag("position_toolbar_label").assertCountEquals(0)
         composeRule.onNodeWithTag("position_target_label").assertIsDisplayed()
     }
 }

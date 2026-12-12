@@ -106,7 +106,11 @@
     <string name="settings_color_green">Зелёный</string>
     <string name="settings_color_blue">Синий</string>
     <string name="settings_done">Готово</string>
-    <string name="settings_drag_hint">Перетащите выбранную кнопку на её реальную позицию в оверлее.</string>
+    <string name="settings_drag_hint">Перетащите кнопку на её реальную позицию в оверлее.</string>
+    <string name="edit_toolbar_label_done">Готово</string>
+    <string name="edit_toolbar_label_reset">Сбросить</string>
+    <string name="edit_toolbar_label_precision">Точность</string>
+    <string name="edit_toolbar_label_background">Фон</string>
     <string name="settings_position_button">Расположить кнопки</string>
     <string name="button_back">Назад</string>
     <string name="button_home">Домой</string>
@@ -121,9 +125,10 @@
     <string name="position_value">%1$d px</string>
     <string name="tab_design_layout">Дизайн</string>
     <string name="settings_default_layout">Макет по умолчанию</string>
-    <string name="settings_configuration_for">Конфигурация для</string>
     <string name="settings_individual_design_layout">Индивидуальный дизайн и макет</string>
+    <string name="settings_individual_layout_short">Индивидуальный макет</string>
     <string name="settings_individual_design_layout_description">Задаёт этому приложению собственные кнопки, позиции и цвета. Если переключатель выключен, используется макет по умолчанию.</string>
+    <string name="settings_individual_info">Подробнее</string>
     <string name="settings_copy_from">Скопировать из …</string>
     <string name="settings_copy_dialog_title">Скопировать дизайн и макет</string>
     <string name="settings_copy_dialog_warning">Текущие значения целевой конфигурации будут заменены.</string>

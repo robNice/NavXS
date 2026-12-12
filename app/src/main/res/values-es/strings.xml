@@ -106,7 +106,11 @@
     <string name="settings_color_green">Verde</string>
     <string name="settings_color_blue">Azul</string>
     <string name="settings_done">Listo</string>
-    <string name="settings_drag_hint">Arrastra el botón seleccionado a su posición real en el overlay.</string>
+    <string name="settings_drag_hint">Arrastra un botón a su posición real en el overlay.</string>
+    <string name="edit_toolbar_label_done">Listo</string>
+    <string name="edit_toolbar_label_reset">Restablecer</string>
+    <string name="edit_toolbar_label_precision">Precisión</string>
+    <string name="edit_toolbar_label_background">Fondo</string>
     <string name="settings_position_button">Posicionar botones</string>
     <string name="button_back">Atrás</string>
     <string name="button_home">Inicio</string>
@@ -121,9 +125,10 @@
     <string name="position_value">%1$d px</string>
     <string name="tab_design_layout">Diseño</string>
     <string name="settings_default_layout">Disposición predeterminada</string>
-    <string name="settings_configuration_for">Configuración para</string>
     <string name="settings_individual_design_layout">Diseño y disposición individuales</string>
+    <string name="settings_individual_layout_short">Diseño individual</string>
     <string name="settings_individual_design_layout_description">Da a esta aplicación sus propios botones, posiciones y colores. Si está desactivado se usa la disposición predeterminada.</string>
+    <string name="settings_individual_info">Más información</string>
     <string name="settings_copy_from">Copiar de …</string>
     <string name="settings_copy_dialog_title">Copiar diseño y disposición</string>
     <string name="settings_copy_dialog_warning">Se sustituirán los valores actuales de la configuración de destino.</string>

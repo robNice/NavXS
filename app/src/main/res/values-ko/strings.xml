@@ -106,7 +106,11 @@
     <string name="settings_color_green">초록</string>
     <string name="settings_color_blue">파랑</string>
     <string name="settings_done">완료</string>
-    <string name="settings_drag_hint">선택한 버튼을 오버레이의 실제 위치로 드래그하세요.</string>
+    <string name="settings_drag_hint">버튼을 오버레이의 실제 위치로 드래그하세요.</string>
+    <string name="edit_toolbar_label_done">완료</string>
+    <string name="edit_toolbar_label_reset">초기화</string>
+    <string name="edit_toolbar_label_precision">정밀</string>
+    <string name="edit_toolbar_label_background">배경</string>
     <string name="settings_position_button">버튼 배치</string>
     <string name="button_back">뒤로</string>
     <string name="button_home">홈</string>
@@ -121,9 +125,10 @@
     <string name="position_value">%1$d px</string>
     <string name="tab_design_layout">디자인</string>
     <string name="settings_default_layout">기본 레이아웃</string>
-    <string name="settings_configuration_for">구성 대상</string>
     <string name="settings_individual_design_layout">개별 디자인 및 레이아웃</string>
+    <string name="settings_individual_layout_short">개별 레이아웃</string>
     <string name="settings_individual_design_layout_description">이 앱에 고유한 버튼, 위치, 색상을 지정합니다. 꺼져 있으면 기본 레이아웃이 사용됩니다.</string>
+    <string name="settings_individual_info">자세한 정보</string>
     <string name="settings_copy_from">복사 …</string>
     <string name="settings_copy_dialog_title">디자인 및 레이아웃 복사</string>
     <string name="settings_copy_dialog_warning">대상 구성의 현재 값이 대체됩니다.</string>

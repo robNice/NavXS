@@ -107,7 +107,11 @@
     <string name="settings_color_green">Grün</string>
     <string name="settings_color_blue">Blau</string>
     <string name="settings_done">Fertig</string>
-    <string name="settings_drag_hint">Ziehe den ausgewählten Button an seine echte Overlay-Position.</string>
+    <string name="settings_drag_hint">Ziehe einen Button an seine echte Overlay-Position.</string>
+    <string name="edit_toolbar_label_done">Fertig</string>
+    <string name="edit_toolbar_label_reset">Zurücksetzen</string>
+    <string name="edit_toolbar_label_precision">Präzision</string>
+    <string name="edit_toolbar_label_background">Hintergrund</string>
     <string name="settings_position_button">Buttons positionieren</string>
     <string name="button_back">Zurück</string>
     <string name="button_home">Home</string>
@@ -122,9 +126,10 @@
     <string name="position_value">%1$d px</string>
     <string name="tab_design_layout">Design</string>
     <string name="settings_default_layout">Default Layout</string>
-    <string name="settings_configuration_for">Konfiguration für</string>
     <string name="settings_individual_design_layout">Individuelles Design &amp; Layout</string>
+    <string name="settings_individual_layout_short">Individuelles Layout</string>
     <string name="settings_individual_design_layout_description">Gibt dieser App eigene Buttons, Positionen und Farben. Ist der Schalter aus, gilt das Default Layout.</string>
+    <string name="settings_individual_info">Weitere Informationen</string>
     <string name="settings_copy_from">Übernehmen von …</string>
     <string name="settings_copy_dialog_title">Design &amp; Layout übernehmen</string>
     <string name="settings_copy_dialog_warning">Die aktuellen Werte der Zielkonfiguration werden ersetzt.</string>

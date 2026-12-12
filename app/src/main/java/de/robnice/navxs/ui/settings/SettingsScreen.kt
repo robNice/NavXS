@@ -30,12 +30,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.Layers
-import androidx.compose.material.icons.outlined.OpenWith
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
@@ -72,6 +69,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toBitmap
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.OutlinedIconButton
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import de.robnice.navxs.R
 import de.robnice.navxs.data.models.InstalledAppInfo
 import de.robnice.navxs.data.models.NavButtonType
@@ -138,6 +141,7 @@ fun SettingsScreen(
     }
     var previewOpen by remember { mutableStateOf(false) }
     var copyDialogOpen by remember { mutableStateOf(false) }
+    var individualInfoOpen by remember { mutableStateOf(false) }
 
     Box(modifier = Modifier.fillMaxSize()) {
         LazyColumn(
@@ -147,77 +151,63 @@ fun SettingsScreen(
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             item {
-                SettingsCard {
-                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Column(
+                    modifier = Modifier.padding(end = FlagClearance),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
                         ConfigurationSelector(
                             selectedApp = selectedApp,
                             activeApps = activeApps,
-                            onSelectConfiguration = onSelectConfiguration
+                            onSelectConfiguration = onSelectConfiguration,
+                            modifier = Modifier.weight(1f)
                         )
-                        if (controlsEnabled) {
-                            OutlinedButton(
-                                onClick = { copyDialogOpen = true },
-                                modifier = Modifier.fillMaxWidth(),
-                                shape = RoundedCornerShape(14.dp)
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Outlined.ContentCopy,
-                                    contentDescription = null
-                                )
-                                Text(
-                                    text = stringResource(R.string.settings_copy_from),
-                                    modifier = Modifier.padding(start = 8.dp)
-                                )
-                            }
+                        OutlinedIconButton(
+                            onClick = { copyDialogOpen = true },
+                            enabled = controlsEnabled,
+                            modifier = Modifier.size(48.dp),
+                            shape = RoundedCornerShape(14.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.ContentCopy,
+                                contentDescription = stringResource(R.string.settings_copy_from)
+                            )
                         }
                     }
-                }
-            }
-
-            if (selectedPackage != null) {
-                item {
-                    SettingsCard {
-                        SettingHeader(
-                            title = stringResource(R.string.settings_individual_design_layout),
-                            subtitle = stringResource(R.string.settings_individual_design_layout_description)
+                    if (selectedPackage != null) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
+                            Row(
+                                modifier = Modifier.weight(1f),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.settings_individual_layout_short),
+                                    style = MaterialTheme.typography.titleMedium,
+                                    modifier = Modifier.weight(1f, fill = false)
+                                )
+                                IconButton(onClick = { individualInfoOpen = true }) {
+                                    Icon(
+                                        imageVector = Icons.Outlined.Info,
+                                        contentDescription = stringResource(R.string.settings_individual_info),
+                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        modifier = Modifier.size(20.dp)
+                                    )
+                                }
+                            }
                             Switch(
                                 checked = individualEnabled,
                                 onCheckedChange = onIndividualConfigurationChange
                             )
                         }
                     }
-                }
-            }
-
-            item {
-                SettingsCard(modifier = Modifier.alpha(if (controlsEnabled) 1f else DisabledAlpha)) {
-                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Text(
-                            text = stringResource(R.string.settings_edit_mode),
-                            style = MaterialTheme.typography.titleMedium
-                        )
-                        Text(
-                            text = stringResource(R.string.settings_drag_hint),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        Button(
-                            onClick = onOpenEditMode,
-                            enabled = controlsEnabled,
-                            modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(18.dp),
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.92f)
-                            )
-                        ) {
-                            Icon(imageVector = Icons.Outlined.OpenWith, contentDescription = null)
-                            Text(
-                                text = stringResource(R.string.settings_position_button),
-                                modifier = Modifier.padding(start = 8.dp)
-                            )
-                        }
-                    }
+                    SettingsDivider()
                 }
             }
 
@@ -376,13 +366,26 @@ fun SettingsScreen(
             }
         }
 
+        SideFlag(
+            icon = { tint ->
+                EditModeArrowsIcon(tint = tint, animate = controlsEnabled && !previewOpen)
+            },
+            contentDescription = stringResource(R.string.settings_edit_mode),
+            enabled = controlsEnabled,
+            containerColor = MaterialTheme.colorScheme.primary,
+            contentColor = MaterialTheme.colorScheme.onPrimary,
+            onClick = onOpenEditMode,
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .padding(top = FlagTop + FlagHeight + FlagSpacing)
+        )
         AnimatedVisibility(
             visible = previewOpen,
             enter = slideInHorizontally(initialOffsetX = { it }) + fadeIn(tween(220)),
             exit = slideOutHorizontally(targetOffsetX = { it }) + fadeOut(tween(180)),
             modifier = Modifier
                 .align(Alignment.TopEnd)
-                .padding(top = 56.dp)
+                .padding(top = FlagTop + FlagHeight + FlagSpacing)
         ) {
             PreviewOffCanvas(config = selectedButton)
         }
@@ -391,7 +394,20 @@ fun SettingsScreen(
             onClick = { previewOpen = !previewOpen },
             modifier = Modifier
                 .align(Alignment.TopEnd)
-                .padding(top = 8.dp)
+                .padding(top = FlagTop)
+        )
+    }
+
+    if (individualInfoOpen) {
+        AlertDialog(
+            onDismissRequest = { individualInfoOpen = false },
+            title = { Text(stringResource(R.string.settings_individual_design_layout)) },
+            text = { Text(stringResource(R.string.settings_individual_design_layout_description)) },
+            confirmButton = {
+                TextButton(onClick = { individualInfoOpen = false }) {
+                    Text(stringResource(R.string.dialog_ok))
+                }
+            }
         )
     }
 
@@ -411,58 +427,55 @@ fun SettingsScreen(
 private fun ConfigurationSelector(
     selectedApp: InstalledAppInfo?,
     activeApps: List<InstalledAppInfo>,
-    onSelectConfiguration: (String?) -> Unit
+    onSelectConfiguration: (String?) -> Unit,
+    modifier: Modifier = Modifier
 ) {
     var expanded by remember { mutableStateOf(false) }
     val defaultLabel = stringResource(R.string.settings_default_layout)
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(
-            text = stringResource(R.string.settings_configuration_for),
-            style = MaterialTheme.typography.labelLarge
-        )
-        Box(modifier = Modifier.fillMaxWidth()) {
-            OutlinedButton(
-                onClick = { expanded = true },
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(14.dp)
-            ) {
-                ConfigurationIcon(app = selectedApp, contentDescription = null)
-                Text(
-                    text = selectedApp?.appName ?: defaultLabel,
-                    modifier = Modifier
-                        .weight(1f)
-                        .padding(horizontal = 10.dp),
-                    textAlign = TextAlign.Start,
-                    maxLines = 1
-                )
-                Icon(imageVector = Icons.Filled.ArrowDropDown, contentDescription = null)
-            }
-            DropdownMenu(
-                expanded = expanded,
-                onDismissRequest = { expanded = false }
-            ) {
+    Box(modifier = modifier) {
+        OutlinedButton(
+            onClick = { expanded = true },
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(48.dp),
+            shape = RoundedCornerShape(14.dp)
+        ) {
+            ConfigurationIcon(app = selectedApp, contentDescription = null)
+            Text(
+                text = selectedApp?.appName ?: defaultLabel,
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(horizontal = 10.dp),
+                textAlign = TextAlign.Start,
+                maxLines = 1
+            )
+            Icon(imageVector = Icons.Filled.ArrowDropDown, contentDescription = null)
+        }
+        DropdownMenu(
+            expanded = expanded,
+            onDismissRequest = { expanded = false }
+        ) {
+            DropdownMenuItem(
+                text = { Text(defaultLabel) },
+                leadingIcon = {
+                    ConfigurationIcon(app = null, contentDescription = null)
+                },
+                onClick = {
+                    expanded = false
+                    onSelectConfiguration(null)
+                }
+            )
+            activeApps.forEach { app ->
                 DropdownMenuItem(
-                    text = { Text(defaultLabel) },
+                    text = { Text(app.appName) },
                     leadingIcon = {
-                        ConfigurationIcon(app = null, contentDescription = null)
+                        ConfigurationIcon(app = app, contentDescription = null)
                     },
                     onClick = {
                         expanded = false
-                        onSelectConfiguration(null)
+                        onSelectConfiguration(app.packageName)
                     }
                 )
-                activeApps.forEach { app ->
-                    DropdownMenuItem(
-                        text = { Text(app.appName) },
-                        leadingIcon = {
-                            ConfigurationIcon(app = app, contentDescription = null)
-                        },
-                        onClick = {
-                            expanded = false
-                            onSelectConfiguration(app.packageName)
-                        }
-                    )
-                }
             }
         }
     }
@@ -690,10 +703,38 @@ private fun PreviewFlag(
         animationSpec = tween(durationMillis = if (isBlinking) 60 else 90),
         label = "blink"
     )
+    SideFlag(
+        icon = { tint ->
+            Icon(
+                imageVector = if (isOpen) Icons.Rounded.Close else Icons.Outlined.Visibility,
+                contentDescription = null,
+                tint = tint,
+                modifier = Modifier
+                    .size(20.dp)
+                    .graphicsLayer { scaleY = blinkScale }
+            )
+        },
+        contentDescription = stringResource(R.string.settings_preview_title),
+        onClick = onClick,
+        modifier = modifier
+    )
+}
+
+@Composable
+private fun SideFlag(
+    icon: @Composable (tint: Color) -> Unit,
+    contentDescription: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    containerColor: Color = MaterialTheme.colorScheme.surface,
+    contentColor: Color = MaterialTheme.colorScheme.onSurfaceVariant
+) {
     val outlineColor = MaterialTheme.colorScheme.outlineVariant
     val shape = RoundedCornerShape(topStart = 12.dp, bottomStart = 12.dp)
     Box(
         modifier = modifier
+            .alpha(if (enabled) 1f else DisabledAlpha)
             .shadow(elevation = 4.dp, shape = shape, clip = false)
             .drawBehind {
                 val stroke = 1.dp.toPx()
@@ -709,19 +750,18 @@ private fun PreviewFlag(
                 drawPath(path, outlineColor, style = Stroke(width = stroke))
             }
             .clip(shape)
-            .background(MaterialTheme.colorScheme.surface)
-            .clickable(onClick = onClick)
-            .padding(horizontal = 10.dp, vertical = 12.dp),
+            .background(containerColor)
+            .clickable(
+                enabled = enabled,
+                role = Role.Button,
+                onClickLabel = null,
+                onClick = onClick
+            )
+            .semantics { this.contentDescription = contentDescription }
+            .size(width = FlagWidth, height = FlagHeight),
         contentAlignment = Alignment.Center
     ) {
-        Icon(
-            imageVector = if (isOpen) Icons.Rounded.Close else Icons.Outlined.Visibility,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier
-                .size(20.dp)
-                .graphicsLayer { scaleY = blinkScale }
-        )
+        icon(contentColor)
     }
 }
 
@@ -782,3 +822,8 @@ private data class CopySource(
 private const val DefaultSourceId = "__default_layout__"
 private const val DisabledAlpha = 0.45f
 private val HeaderAccessoryHeight = 28.dp
+private val FlagWidth = 40.dp
+private val FlagHeight = 44.dp
+private val FlagSpacing = 8.dp
+private val FlagTop = 8.dp
+private val FlagClearance = FlagWidth - 8.dp

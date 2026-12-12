@@ -106,7 +106,11 @@
     <string name="settings_color_green">Groen</string>
     <string name="settings_color_blue">Blauw</string>
     <string name="settings_done">Klaar</string>
-    <string name="settings_drag_hint">Sleep de geselecteerde knop naar zijn echte positie in de overlay.</string>
+    <string name="settings_drag_hint">Sleep een knop naar zijn echte positie in de overlay.</string>
+    <string name="edit_toolbar_label_done">Klaar</string>
+    <string name="edit_toolbar_label_reset">Herstellen</string>
+    <string name="edit_toolbar_label_precision">Precisie</string>
+    <string name="edit_toolbar_label_background">Achtergrond</string>
     <string name="settings_position_button">Knoppen positioneren</string>
     <string name="button_back">Terug</string>
     <string name="button_home">Home</string>
@@ -121,9 +125,10 @@
     <string name="position_value">%1$d px</string>
     <string name="tab_design_layout">Ontwerp</string>
     <string name="settings_default_layout">Standaardindeling</string>
-    <string name="settings_configuration_for">Configuratie voor</string>
     <string name="settings_individual_design_layout">Individueel ontwerp en indeling</string>
+    <string name="settings_individual_layout_short">Eigen indeling</string>
     <string name="settings_individual_design_layout_description">Geeft deze app eigen knoppen, posities en kleuren. Staat de schakelaar uit, dan wordt de standaardindeling gebruikt.</string>
+    <string name="settings_individual_info">Meer informatie</string>
     <string name="settings_copy_from">Kopiëren van …</string>
     <string name="settings_copy_dialog_title">Ontwerp en indeling kopiëren</string>
     <string name="settings_copy_dialog_warning">De huidige waarden van de doelconfiguratie worden vervangen.</string>

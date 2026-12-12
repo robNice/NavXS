@@ -106,7 +106,11 @@
     <string name="settings_color_green">Зелений</string>
     <string name="settings_color_blue">Синій</string>
     <string name="settings_done">Готово</string>
-    <string name="settings_drag_hint">Перетягніть вибрану кнопку на її реальну позицію в оверлеї.</string>
+    <string name="settings_drag_hint">Перетягніть кнопку на її реальну позицію в оверлеї.</string>
+    <string name="edit_toolbar_label_done">Готово</string>
+    <string name="edit_toolbar_label_reset">Скинути</string>
+    <string name="edit_toolbar_label_precision">Точність</string>
+    <string name="edit_toolbar_label_background">Фон</string>
     <string name="settings_position_button">Розмістити кнопки</string>
     <string name="button_back">Назад</string>
     <string name="button_home">Додому</string>
@@ -121,9 +125,10 @@
     <string name="position_value">%1$d px</string>
     <string name="tab_design_layout">Дизайн</string>
     <string name="settings_default_layout">Типовий макет</string>
-    <string name="settings_configuration_for">Конфігурація для</string>
     <string name="settings_individual_design_layout">Індивідуальний дизайн і макет</string>
+    <string name="settings_individual_layout_short">Індивідуальний макет</string>
     <string name="settings_individual_design_layout_description">Надає цьому додатку власні кнопки, позиції та кольори. Якщо перемикач вимкнено, використовується типовий макет.</string>
+    <string name="settings_individual_info">Докладніше</string>
     <string name="settings_copy_from">Скопіювати з …</string>
     <string name="settings_copy_dialog_title">Скопіювати дизайн і макет</string>
     <string name="settings_copy_dialog_warning">Поточні значення цільової конфігурації буде замінено.</string>

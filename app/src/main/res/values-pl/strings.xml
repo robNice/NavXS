@@ -106,7 +106,11 @@
     <string name="settings_color_green">Zielony</string>
     <string name="settings_color_blue">Niebieski</string>
     <string name="settings_done">Gotowe</string>
-    <string name="settings_drag_hint">Przeciągnij wybrany przycisk do jego rzeczywistej pozycji w nakładce.</string>
+    <string name="settings_drag_hint">Przeciągnij przycisk do jego rzeczywistej pozycji w nakładce.</string>
+    <string name="edit_toolbar_label_done">Gotowe</string>
+    <string name="edit_toolbar_label_reset">Resetuj</string>
+    <string name="edit_toolbar_label_precision">Precyzja</string>
+    <string name="edit_toolbar_label_background">Tło</string>
     <string name="settings_position_button">Pozycjonuj przyciski</string>
     <string name="button_back">Wstecz</string>
     <string name="button_home">Ekran główny</string>
@@ -121,9 +125,10 @@
     <string name="position_value">%1$d px</string>
     <string name="tab_design_layout">Wygląd</string>
     <string name="settings_default_layout">Układ domyślny</string>
-    <string name="settings_configuration_for">Konfiguracja dla</string>
     <string name="settings_individual_design_layout">Indywidualny wygląd i układ</string>
+    <string name="settings_individual_layout_short">Indywidualny układ</string>
     <string name="settings_individual_design_layout_description">Nadaje tej aplikacji własne przyciski, pozycje i kolory. Gdy przełącznik jest wyłączony, używany jest układ domyślny.</string>
+    <string name="settings_individual_info">Więcej informacji</string>
     <string name="settings_copy_from">Kopiuj z …</string>
     <string name="settings_copy_dialog_title">Skopiuj wygląd i układ</string>
     <string name="settings_copy_dialog_warning">Bieżące wartości konfiguracji docelowej zostaną zastąpione.</string>

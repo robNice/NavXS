@@ -4,6 +4,11 @@ import android.app.Activity
 import android.content.ContextWrapper
 import android.net.Uri
 import android.util.Log
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -58,6 +63,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.width
 import de.robnice.navxs.R
 import de.robnice.navxs.data.NavDefaults
 import de.robnice.navxs.data.SettingsRepository
@@ -65,6 +73,7 @@ import de.robnice.navxs.data.models.NavButtonType
 import de.robnice.navxs.data.models.OverlaySettings
 import de.robnice.navxs.overlay.OverlayViewport
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
 
 @Composable
@@ -162,6 +171,11 @@ fun SettingsPositionOverlay(
         )
     }
     var isDragging by remember { mutableStateOf(false) }
+    var dragHintVisible by remember { mutableStateOf(true) }
+    LaunchedEffect(Unit) {
+        delay(DragHintVisibleMillis)
+        dragHintVisible = false
+    }
     var positionBackgroundAlphaPercent by remember(positionBackgroundAlpha) {
         mutableStateOf(positionBackgroundAlpha.toFloat())
     }
@@ -277,13 +291,19 @@ fun SettingsPositionOverlay(
                             textAlign = TextAlign.Center,
                             modifier = Modifier.testTag("position_target_label")
                         )
-                        Text(
-                            text = stringResource(R.string.settings_drag_hint),
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            style = MaterialTheme.typography.bodyMedium,
-                            textAlign = TextAlign.Center,
-                            modifier = Modifier.testTag("position_drag_hint")
-                        )
+                        AnimatedVisibility(
+                            visible = dragHintVisible,
+                            enter = fadeIn() + expandVertically(),
+                            exit = fadeOut() + shrinkVertically()
+                        ) {
+                            Text(
+                                text = stringResource(R.string.settings_drag_hint),
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                style = MaterialTheme.typography.bodyMedium,
+                                textAlign = TextAlign.Center,
+                                modifier = Modifier.testTag("position_drag_hint")
+                            )
+                        }
                     }
                 }
                 Card(
@@ -296,56 +316,76 @@ fun SettingsPositionOverlay(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp)
                 ) {
-                    FilledTonalIconButton(onClick = onCloseEditMode) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
-                            contentDescription = stringResource(R.string.settings_done)
-                        )
-                    }
-                    FilledTonalIconButton(
-                        onClick = {
-                            val resetPositions = navBarResetPositions(
-                                settings = settings,
-                                viewportSize = IntSize(viewportWidthPx, viewportHeightPx),
-                                navBarBottomPx = stableNavBarBottomPx,
-                                density = density
-                            )
-                            settlingButtonType = null
-                            settlingPosition = null
-                            localButtonPositions = localButtonPositions + resetPositions
-                            onResetPosition(
-                                resetPositions.mapValues { (_, position) ->
-                                    position.x.roundToInt() to position.y.roundToInt()
-                                }
+                    ToolbarItem(
+                        label = stringResource(R.string.edit_toolbar_label_done),
+                        labelVisible = dragHintVisible
+                    ) {
+                        FilledTonalIconButton(onClick = onCloseEditMode) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
+                                contentDescription = stringResource(R.string.settings_done)
                             )
                         }
-                    ) {
-                        Icon(
-                            imageVector = Icons.Outlined.RestartAlt,
-                            contentDescription = stringResource(R.string.settings_reset_position)
-                        )
                     }
-                    FilledTonalIconButton(
-                        onClick = onOpenPrecision,
-                        enabled = !precisionOpen,
-                        modifier = Modifier.testTag("precision_button")
+                    ToolbarItem(
+                        label = stringResource(R.string.edit_toolbar_label_reset),
+                        labelVisible = dragHintVisible
                     ) {
-                        Icon(
-                            imageVector = Icons.Outlined.OpenWith,
-                            contentDescription = stringResource(R.string.settings_open_precision)
-                        )
+                        FilledTonalIconButton(
+                            onClick = {
+                                val resetPositions = navBarResetPositions(
+                                    settings = settings,
+                                    viewportSize = IntSize(viewportWidthPx, viewportHeightPx),
+                                    navBarBottomPx = stableNavBarBottomPx,
+                                    density = density
+                                )
+                                settlingButtonType = null
+                                settlingPosition = null
+                                localButtonPositions = localButtonPositions + resetPositions
+                                onResetPosition(
+                                    resetPositions.mapValues { (_, position) ->
+                                        position.x.roundToInt() to position.y.roundToInt()
+                                    }
+                                )
+                            }
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.RestartAlt,
+                                contentDescription = stringResource(R.string.settings_reset_position)
+                            )
+                        }
                     }
-                    FilledTonalIconButton(
-                        onClick = {
-                            onClosePrecision()
-                            onPositionBackgroundDialogOpenChange(true)
-                        },
-                        modifier = Modifier.testTag("position_background_button")
+                    ToolbarItem(
+                        label = stringResource(R.string.edit_toolbar_label_precision),
+                        labelVisible = dragHintVisible
                     ) {
-                        Icon(
-                            imageVector = Icons.Outlined.Image,
-                            contentDescription = stringResource(R.string.settings_position_background_manage)
-                        )
+                        FilledTonalIconButton(
+                            onClick = onOpenPrecision,
+                            enabled = !precisionOpen,
+                            modifier = Modifier.testTag("precision_button")
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.OpenWith,
+                                contentDescription = stringResource(R.string.settings_open_precision)
+                            )
+                        }
+                    }
+                    ToolbarItem(
+                        label = stringResource(R.string.edit_toolbar_label_background),
+                        labelVisible = dragHintVisible
+                    ) {
+                        FilledTonalIconButton(
+                            onClick = {
+                                onClosePrecision()
+                                onPositionBackgroundDialogOpenChange(true)
+                            },
+                            modifier = Modifier.testTag("position_background_button")
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.Image,
+                                contentDescription = stringResource(R.string.settings_position_background_manage)
+                            )
+                        }
                     }
                 }
                 }
@@ -490,7 +530,45 @@ private fun navBarResetPositions(
     }
 }
 
+@Composable
+private fun ToolbarItem(
+    label: String,
+    labelVisible: Boolean,
+    button: @Composable () -> Unit
+) {
+    val width by animateDpAsState(
+        targetValue = if (labelVisible) ToolbarLabelWidth else ToolbarButtonWidth,
+        animationSpec = tween(durationMillis = 300),
+        label = "toolbarItemWidth"
+    )
+    Column(
+        modifier = Modifier.width(width),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        button()
+        AnimatedVisibility(
+            visible = labelVisible,
+            enter = fadeIn() + expandVertically(),
+            exit = fadeOut() + shrinkVertically()
+        ) {
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+                maxLines = 2,
+                modifier = Modifier
+                    .padding(top = 2.dp)
+                    .testTag("position_toolbar_label")
+            )
+        }
+    }
+}
+
+private val ToolbarButtonWidth = 48.dp
+private val ToolbarLabelWidth = 76.dp
 private const val TAG = "PositionOverlay"
+internal const val DragHintVisibleMillis = 4_000L
 
 private sealed interface PositionBackgroundLoadState {
     data object Empty : PositionBackgroundLoadState
