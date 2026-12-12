@@ -35,8 +35,8 @@ class HapticFeedbackPolicyTest {
     @Test
     fun boostAboveHundredPercentUsesFullAmplitudeAndLongerPulse() {
         val full = HapticFeedbackPolicy.pattern(100, primitiveSupported = false, amplitudeControl = true)
-        val boosted = HapticFeedbackPolicy.pattern(150, primitiveSupported = true, amplitudeControl = true)
-        val max = HapticFeedbackPolicy.pattern(200, primitiveSupported = true, amplitudeControl = true)
+        val boosted = HapticFeedbackPolicy.pattern(150, primitiveSupported = false, amplitudeControl = true)
+        val max = HapticFeedbackPolicy.pattern(200, primitiveSupported = false, amplitudeControl = true)
 
         full as HapticPattern.OneShot
         boosted as HapticPattern.OneShot
@@ -45,6 +45,23 @@ class HapticFeedbackPolicyTest {
         assertThat(max.amplitude).isEqualTo(255)
         assertThat(boosted.durationMs).isGreaterThan(full.durationMs)
         assertThat(max.durationMs).isGreaterThan(boosted.durationMs)
+    }
+
+    @Test
+    fun boostWithPrimitivesKeepsTheClickAndAddsAGrowingTail() {
+        val full = HapticFeedbackPolicy.pattern(100, primitiveSupported = true, amplitudeControl = true)
+        val slight = HapticFeedbackPolicy.pattern(110, primitiveSupported = true, amplitudeControl = true)
+        val half = HapticFeedbackPolicy.pattern(150, primitiveSupported = true, amplitudeControl = true)
+        val max = HapticFeedbackPolicy.pattern(200, primitiveSupported = true, amplitudeControl = true)
+
+        assertThat(full).isEqualTo(HapticPattern.Primitive(scale = 1f))
+        slight as HapticPattern.Primitive
+        half as HapticPattern.Primitive
+        max as HapticPattern.Primitive
+        assertThat(slight.scale).isEqualTo(1f)
+        assertThat(slight.tailScale).isWithin(0.001f).of(0.1f)
+        assertThat(half.tailScale).isWithin(0.001f).of(0.5f)
+        assertThat(max.tailScale).isWithin(0.001f).of(1f)
     }
 
     @Test

@@ -28,3 +28,4 @@ local.properties
 /screenshots/
 /.claude/
 __pycache__/
+/internaldata/

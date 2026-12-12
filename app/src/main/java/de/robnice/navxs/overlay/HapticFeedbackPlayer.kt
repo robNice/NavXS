@@ -30,6 +30,11 @@ class HapticFeedbackPlayer(context: Context) {
             is HapticPattern.Primitive -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                 VibrationEffect.startComposition()
                     .addPrimitive(VibrationEffect.Composition.PRIMITIVE_CLICK, pattern.scale)
+                    .apply {
+                        if (pattern.tailScale > 0f) {
+                            addPrimitive(VibrationEffect.Composition.PRIMITIVE_CLICK, pattern.tailScale)
+                        }
+                    }
                     .compose()
             } else {
                 return

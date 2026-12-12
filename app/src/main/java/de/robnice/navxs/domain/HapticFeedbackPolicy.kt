@@ -7,8 +7,11 @@ sealed interface HapticPattern {
     /** Strength 0 %: nothing is played. */
     data object None : HapticPattern
 
-    /** Click primitive of a vibration composition, [scale] in 0..1. */
-    data class Primitive(val scale: Float) : HapticPattern
+    /**
+     * Click primitive of a vibration composition, [scale] in 0..1. A [tailScale] above 0 appends a
+     * second click right after the first one (boost above 100 %).
+     */
+    data class Primitive(val scale: Float, val tailScale: Float = 0f) : HapticPattern
 
     /** Single vibration pulse; [amplitude] is 1..255 or [DefaultAmplitude]. */
     data class OneShot(val durationMs: Long, val amplitude: Int) : HapticPattern {
@@ -43,7 +46,8 @@ object HapticFeedbackPolicy {
     /**
      * Up to 100 % the best supported pattern is scaled: click primitive, amplitude or (without
      * amplitude control) duration. Above 100 % the vibrator already runs at full amplitude, so the
-     * boost lengthens the pulse instead.
+     * boost lengthens the effect instead. With primitives it stays a click and gets a growing second
+     * click, so 110 % is only slightly stronger than 100 %.
      */
     fun pattern(
         strengthPercent: Int,
@@ -55,7 +59,9 @@ object HapticFeedbackPolicy {
         if (strength > NormalStrengthPercent) {
             val boost = (strength - NormalStrengthPercent) /
                 (MaxStrengthPercent - NormalStrengthPercent).toFloat()
-            return if (amplitudeControl) {
+            return if (primitiveSupported) {
+                HapticPattern.Primitive(scale = 1f, tailScale = boost)
+            } else if (amplitudeControl) {
                 HapticPattern.OneShot(
                     durationMs = interpolate(AmplitudeDurationMs, MaxBoostDurationMs, boost),
                     amplitude = MaxAmplitude

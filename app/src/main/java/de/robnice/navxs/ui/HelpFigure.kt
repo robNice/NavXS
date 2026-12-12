@@ -82,21 +82,23 @@ fun HelpFigureIndividual() = HelpFigureImage(
 @Composable
 fun HelpFigureCopyButton() = HelpFigureImage(
     light = R.drawable.help_fig_copy_button_light,
-    dark = R.drawable.help_fig_copy_button_dark
+    dark = R.drawable.help_fig_copy_button_dark,
+    fillWidth = false,
+    height = 48.dp
 )
 
 @Composable
 fun HelpFigurePositionButton() = HelpFigureImage(
     light = R.drawable.help_fig_position_button_light,
-    dark = R.drawable.help_fig_position_button_dark
+    dark = R.drawable.help_fig_position_button_dark,
+    fillWidth = false,
+    height = 48.dp
 )
 
 @Composable
 fun HelpFigureEditorToolbar() = HelpFigureImage(
     light = R.drawable.help_fig_editor_toolbar_light,
-    dark = R.drawable.help_fig_editor_toolbar_dark,
-    fillWidth = false,
-    height = 56.dp
+    dark = R.drawable.help_fig_editor_toolbar_dark
 )
 
 @Composable
