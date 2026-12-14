@@ -27,6 +27,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.Dispatchers.IO
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
@@ -67,6 +68,9 @@ class NavigationAccessibilityService : AccessibilityService() {
     private var lastEventPackage: String? = null
     private var lastEventTimestampMs: Long = 0L
     private var serviceConnected = false
+    private var overlayUpdates: OverlayUpdateScheduler<WindowSnapshot>? = null
+    @Volatile
+    private var recentsTraceActive = false
     private var screenStateReceiver: BroadcastReceiver? = null
 
     private fun returnToAppAfterSetupIfRequested() {
@@ -86,6 +90,14 @@ class NavigationAccessibilityService : AccessibilityService() {
         settingsRepository = SettingsRepository.create(this)
         overlayController = OverlayController(this, ::performAction)
         foregroundResolver = ForegroundPackageResolver(packageName, IgnoredForegroundPackages)
+        overlayUpdates?.cancel()
+        overlayUpdates = OverlayUpdateScheduler(
+            scope = scope,
+            queryDispatcher = IO,
+            throttleMs = OverlayUpdateThrottleMs,
+            query = ::queryWindowSnapshot,
+            apply = ::applyOverlayUpdate
+        )
         registerScreenStateReceiver()
         returnToAppAfterSetupIfRequested()
         scope.launch {
@@ -122,7 +134,8 @@ class NavigationAccessibilityService : AccessibilityService() {
             return
         }
         val nextPackage = event.packageName?.toString()
-        val rootPackage = rootInActiveWindow?.packageName?.toString()
+        // Querying the root window is a blocking IPC: only do it for our own package events.
+        val rootPackage by lazy(LazyThreadSafetyMode.NONE) { rootInActiveWindow?.packageName?.toString() }
         if (!nextPackage.isNullOrBlank() &&
             nextPackage !in IgnoredForegroundPackages &&
             !shouldIgnoreOwnPackageEvent(nextPackage, rootPackage)
@@ -141,7 +154,7 @@ class NavigationAccessibilityService : AccessibilityService() {
         } else if (!nextPackage.isNullOrBlank()) {
             Log.d(
                 TAG,
-                "ignoredForegroundPackage=$nextPackage eventType=$eventType rootPackage=$rootPackage appUiInForeground=$appUiInForeground pressId=$lastPressId sincePressMs=${elapsedSinceLastPress()}"
+                "ignoredForegroundPackage=$nextPackage eventType=$eventType appUiInForeground=$appUiInForeground pressId=$lastPressId sincePressMs=${elapsedSinceLastPress()}"
             )
             if (shouldIgnoreOwnPackageEvent(nextPackage, rootPackage)) {
                 return
@@ -194,6 +207,7 @@ class NavigationAccessibilityService : AccessibilityService() {
         screenStateReceiver = null
         pendingVisibilityJob?.cancel()
         pendingVisibilityJob = null
+        overlayUpdates?.cancel()
         scope.cancel()
         if (::overlayController.isInitialized) {
             overlayController.hide()
@@ -205,11 +219,43 @@ class NavigationAccessibilityService : AccessibilityService() {
             Log.d(TAG, "updateOverlay skipped: service disconnected")
             return
         }
+        overlayUpdates?.request()
+    }
+
+    /** Runs on a background thread: every call here is a blocking IPC into the system. */
+    private fun queryWindowSnapshot(): WindowSnapshot {
+        val rootPackage = runCatching { rootInActiveWindow?.packageName?.toString() }.getOrNull()
+        val appWindows = runCatching {
+            val bounds = Rect()
+            windows
+                .filter { it.type == AccessibilityWindowInfo.TYPE_APPLICATION }
+                .map { window ->
+                    window.getBoundsInScreen(bounds)
+                    WindowedModeDetector.AppWindow(
+                        left = bounds.left,
+                        top = bounds.top,
+                        right = bounds.right,
+                        bottom = bounds.bottom,
+                        isActive = window.isActive
+                    )
+                }
+        }.onFailure { error ->
+            Log.d(TAG, "queryWindowSnapshot windowsError=${error::class.java.simpleName}")
+        }.getOrDefault(emptyList())
+        val recentsTraceWindows = if (recentsTraceActive) describeWindowsForTrace() else null
+        return WindowSnapshot(rootPackage, appWindows, recentsTraceWindows)
+    }
+
+    private fun applyOverlayUpdate(snapshot: WindowSnapshot) {
+        if (!serviceConnected) {
+            Log.d(TAG, "applyOverlayUpdate skipped: service disconnected")
+            return
+        }
         pendingVisibilityJob?.cancel()
         pendingVisibilityJob = null
 
-        val rootPackage = rootInActiveWindow?.packageName?.toString()
-        val resolvedForegroundPackage = resolveForegroundPackage()
+        val rootPackage = snapshot.rootPackage
+        val resolvedForegroundPackage = resolveForegroundPackage(rootPackage)
         val nowMs = SystemClock.uptimeMillis()
         val decision = visibilityStateMachine.evaluate(
             OverlayVisibilityStateMachine.Snapshot(
@@ -226,7 +272,7 @@ class NavigationAccessibilityService : AccessibilityService() {
         )
         val trackedPackage = decision.trackedPackage ?: resolvedForegroundPackage ?: rootPackage
         val baseShouldShow = decision.overlayVisible
-        val isWindowed = baseShouldShow && isForegroundAppWindowed()
+        val isWindowed = baseShouldShow && isForegroundAppWindowed(snapshot.appWindows)
         val shouldShow = baseShouldShow && !isWindowed
 
         Log.d(
@@ -237,7 +283,7 @@ class NavigationAccessibilityService : AccessibilityService() {
             stage = "updateOverlay",
             detail = "state=${decision.state} rootPackage=$rootPackage foregroundPackage=$trackedPackage shouldShow=$shouldShow selected=${selectedApps.contains(trackedPackage)}"
         )
-        logRecentsTraceWindows("updateOverlay")
+        snapshot.recentsTraceWindows?.let { logRecentsTraceWindows("updateOverlay", it) }
 
         if (shouldShow) {
             overlayController.show(
@@ -273,6 +319,7 @@ class NavigationAccessibilityService : AccessibilityService() {
                 originPackage = currentForegroundPackage,
                 startedUptimeMs = lastPressStartedUptimeMs
             )
+            recentsTraceActive = true
             logRecentsTraceEvent(
                 stage = "performActionStart",
                 detail = "originPackage=$currentForegroundPackage"
@@ -298,25 +345,19 @@ class NavigationAccessibilityService : AccessibilityService() {
         if (type == NavButtonType.RECENTS || type == NavButtonType.HOME) {
             scope.launch {
                 delay(ActionResyncDelayMs)
-                val resyncedPackage = resolveForegroundPackage()
                 Log.d(
                     TAG,
-                    "postActionResync pressId=$pressId type=$type package=$resyncedPackage sincePressMs=${elapsedSinceLastPress()}"
+                    "postActionResync pressId=$pressId type=$type sincePressMs=${elapsedSinceLastPress()}"
                 )
                 if (type == NavButtonType.RECENTS) {
-                    logRecentsTraceEvent(
-                        stage = "postActionResync",
-                        detail = "package=$resyncedPackage"
-                    )
-                    logRecentsTraceWindows("postActionResync")
+                    logRecentsTraceEvent(stage = "postActionResync", detail = "")
                 }
                 updateOverlay()
             }
         }
     }
 
-    private fun resolveForegroundPackage(): String? {
-        val rootPackage = rootInActiveWindow?.packageName?.toString()
+    private fun resolveForegroundPackage(rootPackage: String?): String? {
         val resolved = foregroundResolver.resolveFromRoot(
             rootPackage = rootPackage,
             appUiInForeground = appUiInForeground,
@@ -352,6 +393,7 @@ class NavigationAccessibilityService : AccessibilityService() {
         val elapsedMs = SystemClock.uptimeMillis() - trace.startedUptimeMs
         if (elapsedMs > RecentsTraceWindowMs) {
             recentsTrace = null
+            recentsTraceActive = false
             return
         }
         Log.d(
@@ -360,12 +402,19 @@ class NavigationAccessibilityService : AccessibilityService() {
         )
     }
 
-    private fun logRecentsTraceWindows(stage: String) {
+    private fun logRecentsTraceWindows(stage: String, windowsSummary: String) {
         val trace = recentsTrace ?: return
         val elapsedMs = SystemClock.uptimeMillis() - trace.startedUptimeMs
         if (elapsedMs > RecentsTraceWindowMs) return
+        Log.d(
+            TAG,
+            "recentsTrace pressId=${trace.pressId} origin=${trace.originPackage} elapsedMs=$elapsedMs stage=$stage windows $windowsSummary"
+        )
+    }
 
-        val root = rootInActiveWindow
+    /** Diagnostic only, runs on the background query thread while a recents trace is active. */
+    private fun describeWindowsForTrace(): String {
+        val root = runCatching { rootInActiveWindow }.getOrNull()
         val rootSummary = "root=${root?.packageName}/${root?.className}"
         val windowsSummary = runCatching {
             windows
@@ -376,10 +425,7 @@ class NavigationAccessibilityService : AccessibilityService() {
         }.getOrElse { error ->
             "windowsError=${error::class.java.simpleName}"
         }
-        Log.d(
-            TAG,
-            "recentsTrace pressId=${trace.pressId} origin=${trace.originPackage} elapsedMs=$elapsedMs stage=$stage windows $rootSummary $windowsSummary"
-        )
+        return "$rootSummary $windowsSummary"
     }
 
     private fun describeWindow(window: AccessibilityWindowInfo): String {
@@ -398,23 +444,20 @@ class NavigationAccessibilityService : AccessibilityService() {
         }
     }
 
-    private fun isForegroundAppWindowed(): Boolean {
-        val appWindows = try {
-            windows.filter { it.type == AccessibilityWindowInfo.TYPE_APPLICATION }
-        } catch (e: Exception) {
-            Log.d(TAG, "isForegroundAppWindowed windowsError=${e::class.java.simpleName}")
-            return false
-        }
-        val activeWindow = appWindows.firstOrNull { it.isActive } ?: return false
-        val bounds = Rect()
-        activeWindow.getBoundsInScreen(bounds)
+    private fun isForegroundAppWindowed(appWindows: List<WindowedModeDetector.AppWindow>): Boolean {
         val displayMetrics = OverlayViewport.metrics(this)
         val displayWidth = displayMetrics.widthPixels
         val displayHeight = displayMetrics.heightPixels
-        val isWindowed = bounds.width() < displayWidth * 0.95f || bounds.height() < displayHeight * 0.75f
-        Log.d(TAG, "isForegroundAppWindowed=$isWindowed bounds=$bounds display=${displayWidth}x${displayHeight}")
+        val isWindowed = WindowedModeDetector.isWindowed(displayWidth, displayHeight, appWindows)
+        Log.d(TAG, "isForegroundAppWindowed=$isWindowed appWindows=$appWindows display=${displayWidth}x${displayHeight}")
         return isWindowed
     }
+
+    private class WindowSnapshot(
+        val rootPackage: String?,
+        val appWindows: List<WindowedModeDetector.AppWindow>,
+        val recentsTraceWindows: String?
+    )
 
     private data class RecentsTrace(
         val pressId: Long,
@@ -425,6 +468,7 @@ class NavigationAccessibilityService : AccessibilityService() {
     private companion object {
         const val TAG = "NavXsA11yService"
         const val ActionResyncDelayMs = 700L
+        const val OverlayUpdateThrottleMs = 32L
         const val RecentsTraceWindowMs = 2_500L
         val IgnoredForegroundPackages = setOf(
             "com.android.systemui",

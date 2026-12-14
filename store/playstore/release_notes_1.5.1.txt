@@ -1,0 +1,174 @@
+<en-US>
+Stability and fixes
+• Fixed freezes (“app not responding”) when switching apps or turning the screen on or off
+• Fixed a crash in the app list caused by apps with very large icons
+• The buttons now hide in split screen and pop-up view, as intended
+</en-US>
+<ar>
+الاستقرار والإصلاحات
+• إصلاح حالات التجمّد («التطبيق لا يستجيب») عند التبديل بين التطبيقات أو تشغيل الشاشة وإيقافها
+• إصلاح تعطّل في قائمة التطبيقات بسبب تطبيقات ذات أيقونات كبيرة جدًا
+• تختفي الأزرار الآن في وضع تقسيم الشاشة والعرض المنبثق كما هو مقصود
+</ar>
+<cs-CZ>
+Stabilita a opravy
+• Opraveno zamrzání („aplikace nereaguje“) při přepínání aplikací nebo zapínání a vypínání obrazovky
+• Opraven pád v seznamu aplikací způsobený aplikacemi s velmi velkými ikonami
+• Tlačítka se nyní podle očekávání skryjí v rozdělené obrazovce a v zobrazení v automaticky otevíraném okně
+</cs-CZ>
+<da-DK>
+Stabilitet og rettelser
+• Rettet frysninger (“appen svarer ikke”) ved skift mellem apps eller når skærmen tændes og slukkes
+• Rettet et nedbrud i applisten forårsaget af apps med meget store ikoner
+• Knapperne skjules nu som tiltænkt i opdelt skærm og pop op-visning
+</da-DK>
+<de-DE>
+Stabilität und Fehlerbehebungen
+• Hänger („App reagiert nicht“) beim App-Wechsel und beim Ein- und Ausschalten des Displays behoben
+• Absturz in der App-Liste durch Apps mit sehr großen Icons behoben
+• Die Buttons blenden sich jetzt wie vorgesehen bei geteiltem Bildschirm und in der Pop-up-Ansicht aus
+</de-DE>
+<es-419>
+Estabilidad y correcciones
+• Se corrigieron los bloqueos («la app no responde») al cambiar de app o al encender y apagar la pantalla
+• Se corrigió un cierre inesperado en la lista de apps causado por apps con íconos muy grandes
+• Los botones ahora se ocultan en pantalla dividida y en vista emergente, como se esperaba
+</es-419>
+<es-ES>
+Estabilidad y correcciones
+• Se han corregido los bloqueos («la aplicación no responde») al cambiar de aplicación o al encender y apagar la pantalla
+• Se ha corregido un cierre inesperado en la lista de aplicaciones causado por apps con iconos muy grandes
+• Los botones ahora se ocultan en pantalla dividida y en vista emergente, como estaba previsto
+</es-ES>
+<fi-FI>
+Vakaus ja korjaukset
+• Korjattu jumiutumiset (”sovellus ei vastaa”) sovellusta vaihdettaessa tai näyttöä päälle ja pois kytkettäessä
+• Korjattu sovellusluettelon kaatuminen, jonka aiheuttivat sovellukset, joilla on hyvin suuret kuvakkeet
+• Painikkeet piilotetaan nyt tarkoitetusti jaetussa näytössä ja ponnahdusikkunanäkymässä
+</fi-FI>
+<fr-FR>
+Stabilité et corrections
+• Correction des blocages (« l’application ne répond pas ») lors du changement d’application ou de l’allumage et l’extinction de l’écran
+• Correction d’un plantage de la liste des applications dû à des applis aux icônes très grandes
+• Les boutons se masquent désormais en écran partagé et en vue contextuelle, comme prévu
+</fr-FR>
+<hi-IN>
+स्थिरता और सुधार
+• ऐप बदलते समय या स्क्रीन चालू/बंद करते समय अटकने (“ऐप प्रतिक्रिया नहीं दे रहा”) की समस्या ठीक की गई
+• बहुत बड़े आइकन वाले ऐप्स के कारण ऐप सूची में होने वाला क्रैश ठीक किया गया
+• अब बटन स्प्लिट स्क्रीन और पॉप-अप व्यू में अपेक्षा के अनुसार छिप जाते हैं
+</hi-IN>
+<hu-HU>
+Stabilitás és javítások
+• Javítva a lefagyás („Az alkalmazás nem válaszol”) alkalmazásváltáskor, illetve a képernyő be- és kikapcsolásakor
+• Javítva az alkalmazáslista összeomlása, amelyet nagyon nagy ikonú alkalmazások okoztak
+• A gombok mostantól a terv szerint elrejtőznek osztott képernyőn és felugró nézetben
+</hu-HU>
+<id>
+Stabilitas dan perbaikan
+• Memperbaiki macet (“aplikasi tidak merespons”) saat berpindah aplikasi atau menyalakan dan mematikan layar
+• Memperbaiki crash di daftar aplikasi yang disebabkan aplikasi dengan ikon sangat besar
+• Tombol kini tersembunyi di layar terpisah dan tampilan pop-up, sesuai rencana
+</id>
+<it-IT>
+Stabilità e correzioni
+• Risolti i blocchi («l’app non risponde») durante il cambio di app o all’accensione e spegnimento dello schermo
+• Risolto un arresto anomalo nell’elenco app causato da app con icone molto grandi
+• I pulsanti ora si nascondono in schermo diviso e nella visualizzazione pop-up, come previsto
+</it-IT>
+<iw-IL>
+יציבות ותיקונים
+• תוקנו קפיאות („האפליקציה לא מגיבה”) במעבר בין אפליקציות או בהדלקה וכיבוי של המסך
+• תוקנה קריסה ברשימת האפליקציות שנגרמה על ידי אפליקציות עם סמלים גדולים מאוד
+• הכפתורים מוסתרים כעת במסך מפוצל ובתצוגה קופצת, כמתוכנן
+</iw-IL>
+<ja-JP>
+安定性と修正
+• アプリの切り替え時や画面のオン/オフ時に発生していたフリーズ（「アプリが応答していません」）を修正
+• 非常に大きなアイコンを持つアプリが原因でアプリ一覧がクラッシュする問題を修正
+• 分割画面とポップアップ表示では、想定どおりボタンが非表示になるようになりました
+</ja-JP>
+<ko-KR>
+안정성 및 수정 사항
+• 앱 전환 시 또는 화면을 켜고 끌 때 발생하던 멈춤(“앱이 응답하지 않음”) 문제 수정
+• 아이콘이 매우 큰 앱 때문에 앱 목록이 비정상 종료되던 문제 수정
+• 이제 분할 화면과 팝업 보기에서 버튼이 의도대로 숨겨집니다
+</ko-KR>
+<nl-NL>
+Stabiliteit en oplossingen
+• Vastlopers (‘app reageert niet’) opgelost bij het wisselen van app of het in- en uitschakelen van het scherm
+• Crash in de app-lijst opgelost die werd veroorzaakt door apps met zeer grote pictogrammen
+• De knoppen verbergen zich nu zoals bedoeld bij gesplitst scherm en pop-upweergave
+</nl-NL>
+<no-NO>
+Stabilitet og rettelser
+• Rettet frysing («appen svarer ikke») ved bytte av app eller når skjermen slås på og av
+• Rettet et krasj i applisten forårsaket av apper med svært store ikoner
+• Knappene skjules nå som tiltenkt i delt skjerm og popup-visning
+</no-NO>
+<pl-PL>
+Stabilność i poprawki
+• Naprawiono zawieszanie się („aplikacja nie odpowiada”) przy przełączaniu aplikacji oraz włączaniu i wyłączaniu ekranu
+• Naprawiono awarię listy aplikacji spowodowaną przez aplikacje z bardzo dużymi ikonami
+• Przyciski są teraz ukrywane zgodnie z założeniem na podzielonym ekranie i w widoku wyskakującym
+</pl-PL>
+<pt-BR>
+Estabilidade e correções
+• Corrigidos travamentos (“o app não está respondendo”) ao trocar de app ou ao ligar e desligar a tela
+• Corrigido um fechamento inesperado na lista de apps causado por apps com ícones muito grandes
+• Os botões agora são ocultados em tela dividida e na visualização pop-up, como esperado
+</pt-BR>
+<ro>
+Stabilitate și remedieri
+• Au fost remediate blocările („aplicația nu răspunde”) la schimbarea aplicației sau la pornirea și oprirea ecranului
+• A fost remediată o închidere neașteptată a listei de aplicații cauzată de aplicații cu pictograme foarte mari
+• Butoanele se ascund acum, conform intenției, pe ecran împărțit și în vizualizarea pop-up
+</ro>
+<ru-RU>
+Стабильность и исправления
+• Исправлены зависания («приложение не отвечает») при переключении приложений и включении или выключении экрана
+• Исправлен сбой в списке приложений из-за приложений с очень большими значками
+• Кнопки теперь скрываются, как и задумано, в режиме разделённого экрана и во всплывающем окне
+</ru-RU>
+<sk>
+Stabilita a opravy
+• Opravené zamŕzanie („aplikácia nereaguje“) pri prepínaní aplikácií alebo zapínaní a vypínaní obrazovky
+• Opravené zlyhanie zoznamu aplikácií spôsobené aplikáciami s veľmi veľkými ikonami
+• Tlačidlá sa teraz podľa očakávania skryjú na rozdelenej obrazovke a v zobrazení v kontextovom okne
+</sk>
+<sv-SE>
+Stabilitet och korrigeringar
+• Åtgärdat frysningar (”appen svarar inte”) vid byte av app eller när skärmen slås på och av
+• Åtgärdat en krasch i applistan som orsakades av appar med mycket stora ikoner
+• Knapparna döljs nu som avsett i delad skärm och popup-vy
+</sv-SE>
+<th>
+ความเสถียรและการแก้ไข
+• แก้ไขอาการค้าง (“แอปไม่ตอบสนอง”) ขณะสลับแอปหรือเปิดและปิดหน้าจอ
+• แก้ไขการขัดข้องในรายการแอปที่เกิดจากแอปที่มีไอคอนขนาดใหญ่มาก
+• ตอนนี้ปุ่มจะซ่อนในโหมดแยกหน้าจอและมุมมองป๊อปอัปตามที่ตั้งใจไว้
+</th>
+<tr-TR>
+Kararlılık ve düzeltmeler
+• Uygulama değiştirirken veya ekranı açıp kapatırken yaşanan donmalar (“uygulama yanıt vermiyor”) giderildi
+• Çok büyük simgeli uygulamaların neden olduğu uygulama listesi çökmesi giderildi
+• Düğmeler artık amaçlandığı gibi bölünmüş ekranda ve açılır pencere görünümünde gizleniyor
+</tr-TR>
+<uk>
+Стабільність і виправлення
+• Виправлено зависання («застосунок не відповідає») під час перемикання застосунків і вмикання або вимикання екрана
+• Виправлено збій у списку застосунків через застосунки з дуже великими значками
+• Кнопки тепер, як і задумано, ховаються в режимі розділеного екрана та у спливному вікні
+</uk>
+<vi>
+Độ ổn định và sửa lỗi
+• Đã sửa lỗi treo (“ứng dụng không phản hồi”) khi chuyển ứng dụng hoặc bật và tắt màn hình
+• Đã sửa lỗi sập trong danh sách ứng dụng do các ứng dụng có biểu tượng rất lớn
+• Các nút giờ sẽ ẩn trong chế độ chia đôi màn hình và chế độ xem bật lên, đúng như dự kiến
+</vi>
+<zh-CN>
+稳定性与修复
+• 修复了切换应用或开关屏幕时出现的卡死（“应用无响应”）问题
+• 修复了图标过大的应用导致应用列表崩溃的问题
+• 现在按钮会按预期在分屏和弹出视图中隐藏
+</zh-CN>
